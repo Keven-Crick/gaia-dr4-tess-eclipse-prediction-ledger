@@ -1,0 +1,1496 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,headheight=14pt,headsep=10pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[
+  hidelinks,
+  pdftitle={A Hash-Frozen 2027--2029 Gaia DR4 Eclipse Prediction Ledger: Pre-Registered Unopened-Star Confirmation, Multi-Survey Archival Audit, and Prospective October 2026 TESS Validation},
+  pdfauthor={Keven Crick},
+  pdfsubject={Eclipsing binaries, Gaia DR4, TESS photometry, pre-registered prediction ledgers, formal verification},
+  pdfkeywords={Gaia DR4, TESS, eclipsing binaries, ephemeris prediction, pre-registration, Lean 4}
+]{hyperref}
+
+\emergencystretch=3em
+\setlength{\parskip}{0pt}
+\raggedbottom
+\makeatletter
+\def\fps@table{htbp}
+\def\fps@figure{htbp}
+\makeatother
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\bibsep}{3pt plus 0.5pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{M}{>{\raggedright\arraybackslash}p{6.10cm}}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{5pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 1.5pt minus 1pt}{4pt plus 0.5pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{A Hash-Frozen 2027--2029 Gaia DR4 Eclipse Prediction Ledger}}
+\fancyhead[R]{\footnotesize Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Hash-Frozen 2027--2029 Gaia DR4 Eclipse Prediction Ledger\par}
+\vspace{4pt}
+{\large\bfseries Pre-Registered Unopened-Star Confirmation, Multi-Survey Archival Audit,\\and Prospective October 2026 TESS Validation\par}
+\vspace{10pt}
+{\large Keven Crick\par}
+\vspace{3pt}
+{\small Independent Researcher \quad\textperiodcentered\quad
+\href{mailto:kevencrick@icloud.com}{kevencrick@icloud.com} \quad\textperiodcentered\quad
+ORCID \href{https://orcid.org/0009-0005-1705-5205}{0009-0005-1705-5205}\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad\textperiodcentered\quad December 25, 2026 \quad\textperiodcentered\quad DOI \doi{10.5281/zenodo.25632100} \quad\textperiodcentered\quad Concept DOI \doi{10.5281/zenodo.25632099}\par}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+We present a cryptographically hash-frozen prediction ledger for 394 long-period eclipses ($P = 26.5\text{--}552.7\text{ d}$) across 18 binary systems for 2027--2029, paired with its frozen grading software, two pre-registered validation audits, one prospective early test in raw NASA TESS full-frame images (FFIs), and a dependency-free Lean~4 formalization of the underlying integer audit arithmetic.
+First, in a pre-registered unopened-star benchmark using TESS Quick-Look Pipeline (QLP) Sectors 60--105, 33 of 98 previously unexamined near-edge-on ESA Gaia DR4 binaries dip inside their predicted conjunction windows versus 2.59 expected by chance ($p_{\mathrm{count}}=0.0005$, $p_{\mathrm{phase}}=0.00012$), compared with 1 of 100 tilted controls (2.49 expected) and 23 of 88 after dropping the 10 strongest stars ($p=0.0005$).
+Second, a pre-registered 2012--2022 multi-survey archival audit (ASAS-SN, TESS Sectors 1--59, ZTF, Gaia DR4, and Kepler) confirms the frozen ephemerides across all 56 edge-on candidates (26/56 hits, expected-eclipse recovery share $0.87\;[0.63,1.10]$; $p=0.00005$), refutes KIC~10732098 across 17 Kepler quarters, and yields an explicit erratum removing the compact triple Gaia DR3~2290881958791909248 (TIC~315721826), updating the all-star share to $0.89\;[0.65,1.11]$ (25/55) without altering any group verdict; the 20-star subset without a confirmed earlier report remains \texttt{NO ANSWER} ($0.35\;[0.08,0.70]$).
+Third, full-covariance combination of the Gaia orbits with 63 archival dips sharpens the 18 strict-period ephemerides by a factor of $1.04\times\text{--}11.24\times$ (median $1.59\times$), with 100/105 leave-one-out dips within $1\sigma$ and 105/105 within $2\sigma$.
+Fourth, in a pre-registered early test on raw TESS Sector 108 FFIs, the Group~A target Gaia DR3~5060890982857559424 (TIC~423782255, $G=10.67$, $P=238.376\pm 0.008\text{ d}$) eclipses on 2026 October~2 at $\mathrm{BJD}_{\mathrm{TDB}} = 2461316.2325\pm 0.0006$ (17:28~UTC Earth-seen), 14~minutes after a pre-registered sharper ASAS-SN+Gaia fit and 13.4~hours ($0.95\sigma$) after the frozen ledger prediction, with post-grade CCD-edge-corrected depth $7.55\pm 0.02\%$ (versus $6.86\%$ graded) and 0/12 comparison stars varying above $0.014\%$; the refined forecast places its next deep eclipse at \textbf{2027 January~29 22:07~UTC} (95\%: 19:49--00:34~UTC).
+Finally, \code{ObservatoryCert} verifies 168 pure-\code{Init} Lean~4.37.0 theorems covering temporal-cutoff invariance, leave-$k$-out bounds, and exact binomial/Wilson coverage tests.
+No photometric extraction or phase-folding method is claimed as novel, and no star is claimed as a new astrophysical discovery; all negative controls, recipe scope limits (Check~1 failure on crowded fields), and single-event boundaries are stated explicitly.
+\end{abstract}
+
+\section{Introduction, Prior Art, and Scope Boundaries}
+\label{sec:intro}
+
+The release of ESA Gaia Data Release~3 (DR3) non-single-star (NSS) orbital solutions~\cite{Halbwachs2023,GaiaCollab2023NSS} and Data Release~4 (DR4) astrometric and spectroscopic binary catalogues~\cite{Arenou2026,Fabricius2026,Damerdji2026} enables direct calculation of conjunction epochs for thousands of long-period binaries whose orbits lie near the line of sight. Paired with space-based full-frame photometry from NASA TESS~\cite{Ricker2015,Jenkins2016,Huang2020} and long-baseline ground-based monitoring from ASAS-SN~\cite{Shappee2014,Kochanek2017} and ZTF~\cite{Masci2019}, conjunction-targeted searches routinely recover eclipsing binaries at periods of tens to hundreds of days where blind periodograms suffer severe duty-cycle penalties.
+
+\paragraph{Dense 2026 prior art.}
+Between October and December 2026, an active literature established both the astronomical methodology and its principal statistical controls across public Zenodo deposits and preprints:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Near-edge-on Gaia conjunction searches in TESS, ASAS-SN, and ZTF:} Chopard-Vilhem~\cite{ChopardVilhem2026v1,ChopardVilhem2026v15} searched TESS at conjunctions propagated from 1,726 near-edge-on Gaia DR3 orbits with tilted controls and hash-frozen classification rules, later depositing a pre-registered Gaia DR4 confirmatory protocol~\cite{ChopardVilhem2026DR4}. Morawski~\cite{Morawski2026} reported 104 uncatalogued eclipsing systems from TESS and Gaia DR3 orbits. Banyal et al.~\cite{Banyal2026} deposited 127 eclipse candidates and 300 negligible-probability controls across 2,302 DR3 systems prior to DR4. Wallner~\cite{Wallner2026} scaled the search to 164,119 long-period Gaia DR3 orbits in ASAS-SN and ZTF, retaining 736 eclipsers and confirming 247 of 256 checked stars in TESS.
+  \item \textbf{Single-object predictions, DR4 replication, and timing-error calibration:} Vats~\cite{Vats2026} executed a pre-registered replication audit of all 839,098 Gaia DR3 NSS solutions against DR4 (60.4\% strict survival; 93\% for combined solutions). Schultz~\cite{Schultz2026} reported recurring conjunction dips and a July~2027 prediction for TYC~3612-2055-1. MV2 of Munim, Inc.~\cite{MV22026} (\code{gaia-orbit-transits}) benchmarked Gaia orbits against TESS eclipses under pre-registered rules and quantified DR3 timing-error under-estimation (38.8\% within $1\sigma$, 69.4\% within $2\sigma$ across 49 timed eclipses). Dmitriev~\cite{Dmitriev2026} linked six uncatalogued TESS eclipsing candidates to Gaia DR3 3D orbits—including the compact triple Gaia DR3~2290881958791909248 directly relevant to our Section~\ref{sec:archival} erratum. Elbehidy~\cite{Elbehidy2026} tested predicted secondary-eclipse phases in Gaia DR4 SB1 binaries using shuffled light curves for false-positive calibration (89/209 recovered). Clinton~\cite{Clinton2026a,Clinton2026b} characterized long-period Gaia DR4/ASAS-SN eclipsing binaries with achromatic fades and dated 2027 forecasts. Kadlec~\cite{Kadlec2026} conducted an inclination-controlled TESS census finding eclipses in 58/176 near-edge-on low-flux-ratio systems versus 0/68 tilted controls. Complementary adaptive follow-up scheduling for compact hierarchical triples appears in our companion work~\cite{Crick2026Triples}.
+\end{itemize}
+
+\paragraph{Explicit zero-method-novelty and non-discovery boundaries.}
+In light of this literature, we state four scope boundaries at the outset:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{No new photometry or search algorithm:} Extracting light curves from TESS full-frame image cutouts (standard since \code{eleanor}~\cite{Feinstein2019}) and folding or matching dips to orbital conjunctions are established techniques. Our contribution is a \emph{Benchmark} and \emph{Formalization}: an end-to-end cryptographically hash-frozen prospective prediction ledger, dual-architecture reproducible grading code, explicit failure-mode disclosures, and machine-checked audit arithmetic.
+  \item \textbf{No star is claimed as a new discovery:} Across our 18-star ledger, 15 stars (Group~B) were previously reported in external catalogues or the deposits above and serve as a calibration comparison set. For the three Group~A stars (Gaia DR3~5060890982857559424, \code{1114170321094594688}, and \code{1928636857906030080}), exhaustive searches on 2026 December~25 across ADS, OpenAlex, Zenodo, DataCite, and 401 recent Zenodo deposits found no earlier eclipse report (with \code{1928636857906030080} appearing only in the automated, unvetted $\sim 9\times 10^5$-star list of Kostov et al.~\cite{Kostov2025}). Absence of an identified earlier report is recorded accurately as ``no earlier report found,'' never as a priority claim.
+  \item \textbf{Honest disclosure of every negative result and bias:} We report the Check~1 failure of our raw-FFI recipe on general/crowded fields (22/25 versus 23/25 required), which narrows its validated domain to bright isolated stars (Check~1b: 23/25); the CCD-edge sky-pixel bias that depressed the graded October~2026 depth ($6.86\%$ versus $7.55\pm 0.02\%$ post-grade); the single-star archival erratum removing TIC~315721826; and the fact that the October~2026 eclipse is a single prospective event outside the 2027--2029 frozen grading window.
+  \item \textbf{Deterministic dual-ISA reproducibility:} Every Python benchmark, archival audit, ledger build, and FFI re-grade executes cleanly on both \code{x86\_64} and \code{aarch64} with bit-identical canonical result digests, and the Lean~4 formalization builds with zero external libraries (\code{Init} only) and zero warnings.
+\end{enumerate}
+
+\section{Pre-Registered Unopened-Star Confirmation in TESS QLP (2023--2026)}
+\label{sec:unopened}
+
+To verify whether Gaia DR4 conjunction windows predict TESS eclipses on targets never previously examined by our workflow—without waiting until 2028 for future data—we executed a one-shot, hash-frozen benchmark on previously unopened stars.
+
+\subsection{Catalogue-Only Selection, Hash Freeze, and Pre-Grading Simulations}
+
+Starting from a pool of 2,066 near-edge-on Gaia DR4 binary orbits with brightness- and period-matched tilted partners selected purely from catalogue columns, we removed all 34 systems showing dips in Gaia epoch photometry and all 850 stars used in earlier backtests. We applied four catalogue-only cuts: $G < 13.5$, primary radius $R_\star \le 3\,R_\odot$, maximum geometric eclipse duration $\le 1.5\text{ d}$, and window half-width $< P/8$. Ranking remaining candidates exclusively by the catalogue-predicted eclipse probability multiplied by the number of TESS-covered conjunctions (never touching any light curve), we took the top 100 edge-on targets and 100 tilted controls ($14^\circ\text{--}20^\circ$ from edge-on: 32 direct partners plus 68 nearest neighbours in $G$ and $P$). Another 599 eligible edge-on and 644 tilted stars were deliberately left unopened for future tests.
+
+Prediction windows spanned $\pm(3\sigma_t + \tfrac{1}{2}D_{\max})$ around each conjunction, where $\sigma_t$ is propagated from the full Gaia DR4 orbital covariance and $D_{\max}$ is the longest geometric eclipse duration. Target lists, windows, grading code, decision thresholds ($p_{\mathrm{count}} < 0.005$ and $p_{\mathrm{phase}} < 0.005$ for \code{CONFIRMED}; $\le 5$ edge-on hits for \texttt{NOT CONFIRMED}), and a point forecast of 31 hit stars (68\% range 23--40) were frozen under SHA-256 \code{debe17cb...} before any TESS QLP light curve was requested.
+Pre-grading Monte Carlo checks (200 synthetic surveys per regime built from real TESS light curves of unrelated stars) confirmed test calibration: \code{CONFIRMED} occurred in 100\% of forecast-rate runs, 98.5\% of half-rate runs, 100\% of $1.83\times$-inflated timing-error runs, 0\% of null runs (92\% \texttt{NOT CONFIRMED}, 8\% \texttt{NO ANSWER}), and 1.0\% of adversarial null runs with doubled accidental dip rates in the edge-on cohort.
+
+\subsection{Graded Outcome, Phase Localization, and Independent Audit}
+
+We retrieved TESS QLP~\cite{Huang2020} light curves for Sectors 60--105 (December 2022--July 2026; 949 of 988 requested files present, yielding 98 edge-on and 100 tilted stars with in-window data, frozen under SHA-256 \code{ac089405...}). Because MIT/MAST documented barycentric timestamp offsets in QLP Sectors 99--104~\cite{MITQLP2026}, our grading pipeline performs an explicit sector-by-sector clock audit and expands timing uncertainties in flagged sectors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=edgeplot,
+  width=0.82\textwidth,
+  height=4.2cm,
+  ybar stacked,
+  bar width=6.2pt,
+  xmin=-0.305, xmax=0.305,
+  ymin=0, ymax=24,
+  ylabel={Dip count},
+  xtick={-0.3,-0.2,-0.1,0,0.1,0.2,0.3},
+  xticklabels={},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  title={\footnotesize\bfseries (a) Unopened edge-on Gaia DR4 orbits: 33/98 hit (2.59 expected, $p=0.0005$)},
+  title style={yshift=-2pt},
+  legend style={at={(0.98,0.94)},anchor=north east,font=\footnotesize,draw=gray!60,fill=white},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+]
+\addplot+[fill=blue!65!black,draw=blue!75!black] coordinates {
+(-0.29,0) (-0.27,0) (-0.25,0) (-0.23,0) (-0.21,0) (-0.19,0) (-0.17,0) (-0.15,0) (-0.13,0) (-0.11,0)
+(-0.09,0) (-0.07,0) (-0.05,0) (-0.03,2) (-0.01,21) (0.01,17) (0.03,4) (0.05,2) (0.07,0) (0.09,0)
+(0.11,0) (0.13,0) (0.15,0) (0.17,0) (0.19,0) (0.21,0) (0.23,0) (0.25,0) (0.27,0) (0.29,0)
+};
+\addplot+[fill=gray!30,draw=gray!70] coordinates {
+(-0.29,0) (-0.27,0) (-0.25,0) (-0.23,0) (-0.21,0) (-0.19,1) (-0.17,0) (-0.15,0) (-0.13,0) (-0.11,1)
+(-0.09,0) (-0.07,0) (-0.05,0) (-0.03,1) (-0.01,0) (0.01,0) (0.03,0) (0.05,0) (0.07,0) (0.09,0)
+(0.11,0) (0.13,1) (0.15,1) (0.17,2) (0.19,0) (0.21,0) (0.23,0) (0.25,1) (0.27,0) (0.29,0)
+};
+\legend{Dip in predicted window, Dip outside window}
+\end{axis}
+
+\begin{axis}[
+  at={(edgeplot.below south west)},
+  anchor=above north west,
+  yshift=-5pt,
+  width=0.82\textwidth,
+  height=2.9cm,
+  ybar stacked,
+  bar width=6.2pt,
+  xmin=-0.305, xmax=0.305,
+  ymin=0, ymax=5,
+  ytick={0,2,4},
+  ylabel={Dip count},
+  xlabel={Orbital-phase offset from nearest predicted conjunction (cycles)},
+  xtick={-0.3,-0.2,-0.1,0,0.1,0.2,0.3},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  title={\footnotesize\bfseries (b) Tilted Gaia DR4 controls ($14^\circ\text{--}20^\circ$ off edge-on): 1/100 hit (2.49 expected, $p=0.90$)},
+  title style={yshift=-2pt},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+]
+\addplot+[fill=blue!65!black,draw=blue!75!black] coordinates {
+(-0.29,0) (-0.27,0) (-0.25,0) (-0.23,0) (-0.21,0) (-0.19,0) (-0.17,0) (-0.15,0) (-0.13,0) (-0.11,0)
+(-0.09,0) (-0.07,0) (-0.05,0) (-0.03,0) (-0.01,1) (0.01,0) (0.03,0) (0.05,0) (0.07,0) (0.09,0)
+(0.11,0) (0.13,0) (0.15,0) (0.17,0) (0.19,0) (0.21,0) (0.23,0) (0.25,0) (0.27,0) (0.29,0)
+};
+\addplot+[fill=gray!30,draw=gray!70] coordinates {
+(-0.29,0) (-0.27,0) (-0.25,0) (-0.23,0) (-0.21,0) (-0.19,0) (-0.17,0) (-0.15,0) (-0.13,1) (-0.11,1)
+(-0.09,0) (-0.07,0) (-0.05,0) (-0.03,2) (-0.01,2) (0.01,0) (0.03,1) (0.05,0) (0.07,0) (0.09,2)
+(0.11,1) (0.13,0) (0.15,0) (0.17,0) (0.19,0) (0.21,0) (0.23,0) (0.25,0) (0.27,1) (0.29,0)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of orbital-phase offsets for all detected TESS QLP (Sectors 60--105) dips relative to the nearest Gaia DR4 predicted conjunction in the pre-registered unopened-star test (30 uniform bins of width $0.02$ cycles; zero dips fall outside $[-0.3,0.3]$). Edge-on systems exhibit a sharp peak of 46 in-window dips across 33 stars against 8 out-of-window dips, whereas tilted controls show a flat background with 1 in-window hit.}
+\label{fig:unopened}
+\end{figure}
+
+The single frozen grade returned \textbf{\code{CONFIRMED}} with bit-identical canonical digest \code{6da25585ad9896b3} on both \code{x86\_64} and \code{aarch64} (all 7 tamper/shift controls passing):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Edge-on cohort:} 33 of 98 stars exhibit an in-window dip (46 dips total; Figure~\ref{fig:unopened}a) against 2.59 expected from brightness-matched tilted controls (excess $30.41$; $p_{\mathrm{count}}=0.0005$, $p_{\mathrm{phase}}=0.00012$, both attaining the Monte Carlo permutation floor). Dropping the 10 strongest contributors leaves 23 of 88 hit stars against 2.48 expected ($p=0.0005$), meeting the leave-10\%-out stability requirement.
+  \item \textbf{Null controls:} Tilted controls yield 1 of 100 hits versus 2.49 expected ($p_{\mathrm{count}}=0.90$, $p_{\mathrm{phase}}=0.88$; Figure~\ref{fig:unopened}b). Shifting edge-on windows by $+P/4$ yields 1 of 68 hits versus 1.44 expected ($p=0.75$).
+  \item \textbf{Timing-error scatter and geometry parity:} Observed dip residuals relative to Gaia DR4 conjunction predictions show a scatter ratio of $1.29\times$ (95\% range $0.94\text{--}1.72$, consistent with $1.0$; recorded as a measurement without verdict). Normalized against geometric eclipse expectations, the unopened stars eclipse at rate $0.70\pm 0.13$ (31 net hits / 44.3 expected), matching earlier backtest stars from the same catalogue query ($0.68\pm 0.18$, 15 / 22.0).
+  \item \textbf{Post-grade independent verification:} A separately coded supervisor pipeline gave 27/99 edge-on hits (1.5 expected) and 0/100 tilted hits, overlapping on 26 stars. Visual inspection of the 33 graded hits identified 30 clean eclipse profiles and 3 probable artefacts (\code{4583205029436157440}, \code{5271265421682598784}, \code{6654971599462137088}), matching the 2.59 expected accidental hits; one real $\sim 25\%$ eclipse (\code{3373670800686060928}) fell partially into a data gap and remained uncounted under the frozen rules.
+\end{itemize}
+
+\section{Pre-Registered 2012--2022 Archival Audit and Single-Star Erratum}
+\label{sec:archival}
+
+An ephemeris constructed from Gaia orbits and 2023--2026 dips predicts eclipses backward into 2012--2022 as well as forward into 2027--2029. Before building our sharpened 2027--2029 ledger, we audited the 56 edge-on stars (plus 11 tilted controls and 20 known eclipsing binaries) from our initial 168-star frozen 2027--2029 candidate list against unexamined 2012--2022 archival photometry from ASAS-SN ($V$ and $g$), TESS Sectors 1--59, ZTF, Gaia DR4 epoch photometry, and Kepler (1 star).
+
+Rules, code hashes, and star lists were hash-frozen (SHA-256 \code{7fe78e3c...}) prior to downloading the archival bundle (SHA-256 \code{25030113...}). An empty window could count as \code{MISSING} only if at least 95\% of planted synthetic eclipses were recovered in that window and direct inspection of the raw photometry agreed. Two stars with short-period unrelated eclipses (\code{3550431111762886528}, \code{6725857595183953536}) were set aside under the frozen rules.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered 2012--2022 archival audit results (\code{x86\_64} and \code{aarch64} digest \code{0febf07c6ef23cfd}). ``Hold'' required $p<0.01$ and a lower 95\% bound on the expected-eclipse recovery share $\ge 0.50$. The bottom row shows the post-grade erratum removing the compact triple TIC~315721826; no group verdict changes.}
+\label{tab:archival}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}P{4.4cm}rrrrl@{}}
+\toprule
+Cohort & Hits & Moved mean & $p$ & Recovery share (95\% CI) & Verdict \\
+\midrule
+All edge-on (frozen grade) & 26 / 56 & 3.3 & 0.00005 & 0.87 (0.63--1.10) & \textbf{Hold} \\
+Without confirmed earlier report & 6 / 20 & 1.3 & 0.0005 & 0.35 (0.08--0.70) & \textbf{No answer} \\
+Reported by others & 20 / 24 & 2.0 & 0.00005 & 1.13 (0.91--1.34) & Hold \\
+Tilted controls (cannot eclipse) & 0 / 11 & 0.0 & 1.00 & --- & Control passed \\
+Known eclipsing binaries & 20 / 20 & 6.8 & 0.00005 & 1.16 (1.01--1.31) & Control passed \\
+\midrule
+All edge-on (post-erratum) & 25 / 55 & 3.3 & 0.00005 & 0.89 (0.65--1.11) & \textbf{Hold} (unchanged) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:archival} summarizes the graded outcomes. Across all 56 edge-on stars, 26 showed fitting archival dips versus 3.3 in phase-shifted windows ($p=0.00005$, recovery share $0.87\;[0.63,1.10]$), yielding \texttt{THE PREDICTIONS HOLD}. Because 24 of these stars were already reported externally (and their reported times were known to the supervisor beforehand), we pre-registered a separate verdict for the 20 stars without a confirmed earlier report: 6/20 hit versus 1.3 shifted ($p=0.0005$), with recovery share $0.35\;[0.08,0.70]$, returning \texttt{NO ANSWER}. Planted-signal trials in the same archive showed 20/20 power to reach ``Hold'' for all 56 stars but only 10/20 for the 20-star subset, so \texttt{NO ANSWER} reflects limited archival duty cycle rather than refutation. An independent second program reproduced all three verdicts ($0.79\;[0.56,1.01]$ all; $0.36\;[0.11,0.66]$ unreported; $1.01\;[0.76,1.27]$ reported). Note that known eclipsing binaries gave $1.16\;[1.01,1.31]$, indicating shares may be $10\text{--}20\%$ high.
+
+\paragraph{Single-star refutations and disqualifications.}
+Of 23 individually decisive windows, 18 showed eclipses, 4 were empty, and 1 held an unfitting dip. Archival data spoke against three candidates:
+(i) Gaia DR3~2129259899906063488 (KIC~10732098) is \textbf{refuted by Kepler}: zero dips $\ge 3.9\%$ appear across 17 quarters (post-grade limit $<0.08\%$ in 2.5-hour means over 1,266~days covering every orbital phase), while 200/200 planted eclipse trains were recovered;
+(ii) \code{2165985065747846784} has an empty covered TESS window (post-grade limit $<0.08\%$ vs $1.1\%$ expected); and
+(iii) \code{4715404977501055360} triggered two frozen-rule empty windows, though post-grade inspection showed it genuinely eclipses at $P=99.301\text{ d}$ with short ($\sim 0.2\text{ d}$) eclipses missed between sparse ground visits (kept excluded without altering frozen rules). Additionally, \code{540832387973282816} was found post-grade to be a $9.338\text{ d}$ eclipsing binary (20 TESS eclipses, $6.6\%$ and $3.3\%$ deep) whose 2023--2026 dips did not belong to its 220-day Gaia orbit.
+
+\paragraph{Transparent erratum on Gaia DR3~2290881958791909248 (TIC~315721826).}
+Nineteen stars initially satisfied the ``rule of three'' ($\ge 3$ eclipses across $\ge 2$ surveys or cycles, zero missing windows; $\sim 2$ accidental qualifiers expected). When we subjected all 19 to a strict-period $\chi^2$ test on dip times alone, 18 passed cleanly ($p \in [0.41,1.00]$), while Gaia DR3~2290881958791909248 (TIC~315721826) failed catastrophically ($\chi^2 = 1.54\times 10^6$ for 10~dof). Inspection of TESS Sectors 2019--2022 showed 29 dips spaced by $8.768\text{ d}$, identifying it as the known compact hierarchical triple described by Dmitriev~\cite{Dmitriev2026} (a $17.535\text{ d}$ inner eclipsing pair on a $125\text{ d}$ outer Gaia orbit) whose frequent inner dips fell into wide conjunction windows by coincidence. Recomputing the archival shares with a script verified to reproduce the posted $0.87$ exactly before removal updates the all-edge-on recovery share from $0.87\;[0.63,1.10]$ (26/56) to $0.89\;[0.65,1.11]$ (25/55, $p=0.00005$) and the reported subset from $1.13$ to $1.15\;[0.92,1.37]$; the 20 unreported stars never contained this target, and no group verdict changes.
+
+\section{The Hash-Frozen 2027--2029 Observatory Ledger}
+\label{sec:ledger}
+
+Combining the 18 strict-period survivors with their 63 archival dips (105 dips across 104 eclipses total) via full-covariance least squares yields our primary deliverable: \code{OBSERVATORY\_LEDGER\_2027\_2029.json} (SHA-256 \code{6d3546c3dc953fe6...}), containing \textbf{394 predicted eclipses} spanning 2027 January~1 through 2029 December~31 (304 at conjunctions where eclipses have already been seen; 90 at 7 of 36 conjunctions with no prior eclipse). Seventeen ephemerides derive from Gaia DR4 orbits; one (\code{1097717538333601408}) derives from Gaia DR3 with starting timing uncertainties pre-widened by $1.65\times$ to account for DR3 conjunction-time error underestimation~\cite{MV22026}. Recomputing every ephemeris directly from the raw Gaia orbit plus all dips confirmed zero double-counting, and an independent supervisor implementation agreed on all 394 epochs to within $0.0002\text{ d}$ ($17\text{ s}$). None of the 18 stars exhibits an unexplained TESS dip in 2018--2022 (37--132~days of TESS data for Group~A), ruling out hidden short-period impostors like TIC~315721826. For Group~A star \code{1928636857906030080}, raw TESS images of its October~2022 eclipse localize the flux loss within $0.3\text{ px}$ of the target (nearest star capable of imitating the dip lies $2.6\text{ px}$ away).
+
+\paragraph{Error calibration and sharpening.}
+Across all 394 predicted eclipses, $1\sigma$ timing uncertainties shrink by $1.04\times\text{--}11.24\times$ (median $1.59\times$) relative to the initial frozen file. Leave-one-dip-out cross-validation (predicting each of the 105 dips from the Gaia orbit and the star's remaining dips) places 100/105 (95\%) within $1\sigma$ (41/43 TESS, 59/62 single-visit ground/Gaia) and 105/105 (100\%) within $2\sigma$ (maximum $1.39\sigma$, rms $0.54\sigma$). Because our pre-registered widening rule triggered only if fewer than 90\% fell within $2\sigma$, the conservative common factor $1.0$ was retained.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 18-star hash-frozen 2027--2029 observatory ledger (SHA-256 \code{6d3546c3...}). Group~A comprises the three stars with no earlier eclipse report found; Group~B comprises 15 externally reported comparison binaries. $\sigma_{\mathrm{old}}$ and $\sigma_{\mathrm{new}}$ give $1\sigma$ timing uncertainties (days) for the next eclipse at a previously seen conjunction.}
+\label{tab:ledger}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rrccrrrcrcrr@{}}
+\toprule
+Gaia DR3 ID & TIC & Grp & $G$ & Dec & Period (d) & Ecl. & $p_{\chi^2}$ & $N_{27\text{--}29}$ & Next ecl. & $\sigma_{\mathrm{old}}$ & $\sigma_{\mathrm{new}}$ \\
+\midrule
+\textbf{1114170321094594688} & 445804490 & A & 13.22 & $+73.0^\circ$ & $370.6380 \pm 0.0282$ & 3 & 0.90 & 6 & 2027-12-03 & 0.558 & 0.265 \\
+\textbf{1928636857906030080} & 346337838 & A & 12.82 & $+39.6^\circ$ & $503.1384 \pm 0.0553$ & 3 & 0.94 & 5 & 2028-04-19 & 0.583 & 0.226 \\
+\textbf{5060890982857559424} & 423782255 & A & 10.67 & $-26.4^\circ$ & $238.3282 \pm 0.0465$ & 4 & 0.93 & 9 & 2027-01-29 & 0.599 & 0.396 \\
+\midrule
+1097717538333601408$^\dagger$ & 99725941 & B & 8.94 & $+70.2^\circ$ & $44.9243 \pm 0.0006$ & 10 & 0.98 & 49 & 2027-01-08 & 0.077 & 0.030 \\
+1364450812894866688 & 356346086 & B & 10.71 & $+49.8^\circ$ & $85.1313 \pm 0.0015$ & 5 & 0.95 & 25 & 2027-02-07 & 0.066 & 0.027 \\
+146197633037335168 & 17453591 & B & 9.72 & $+23.5^\circ$ & $70.7763 \pm 0.0024$ & 9 & 1.00 & 31 & 2027-01-08 & 0.074 & 0.061 \\
+2011730318875048192 & 272540685 & B & 10.19 & $+60.2^\circ$ & $82.2138 \pm 0.0009$ & 11 & 0.84 & 26 & 2027-02-19 & 0.031 & 0.025 \\
+2168630078407021696 & 289784428 & B & 11.31 & $+49.1^\circ$ & $246.7461 \pm 0.0237$ & 5 & 0.80 & 9 & 2027-01-19 & 0.350 & 0.323 \\
+4717010440571565440 & 206621612 & B & 12.71 & $-59.9^\circ$ & $116.3109 \pm 0.0022$ & 5 & 0.98 & 19 & 2027-01-12 & 0.040 & 0.032 \\
+4749907416157959424 & 200743349 & B & 10.48 & $-48.4^\circ$ & $26.5330 \pm 0.0002$ & 7 & 0.98 & 83 & 2027-01-11 & 0.014 & 0.014 \\
+4785405080341786368$^\ddagger$ & 219345200 & B & 8.74 & $-49.7^\circ$ & $59.9195 \pm 0.0004$ & 4 & 0.99 & 36 & 2027-01-25 & 0.018 & 0.013 \\
+4814673942433941248 & 200440067 & B & 11.77 & $-43.5^\circ$ & $118.7186 \pm 0.0064$ & 8 & 0.94 & 18 & 2027-02-07 & 0.165 & 0.119 \\
+4947653104944903808 & 146636358 & B & 11.78 & $-43.0^\circ$ & $276.4293 \pm 0.0234$ & 5 & 0.56 & 8 & 2027-03-22 & 0.045 & 0.038 \\
+5130599809602268544 & 64034062 & B & 10.30 & $-19.2^\circ$ & $71.5510 \pm 0.0010$ & 5 & 0.47 & 30 & 2027-02-22 & 0.021 & 0.018 \\
+518061777045820928 & 400674668 & B & 13.31 & $+64.4^\circ$ & $163.1836 \pm 0.0139$ & 5 & 0.83 & 13 & 2027-03-02 & 0.345 & 0.240 \\
+5247527893358806656 & 370709791 & B & 12.66 & $-66.0^\circ$ & $511.7694 \pm 0.0824$ & 4 & 0.41 & 4 & 2027-09-03 & 4.022 & 0.499 \\
+5267683998775216256 & 453080115 & B & 12.16 & $-69.8^\circ$ & $552.7362 \pm 0.0120$ & 6 & 0.60 & 4 & 2027-01-07 & 0.124 & 0.058 \\
+5606547645608187520 & 66425577 & B & 13.07 & $-29.0^\circ$ & $114.3154 \pm 0.0068$ & 5 & 0.84 & 19 & 2027-01-20 & 0.276 & 0.119 \\
+\bottomrule
+\multicolumn{12}{@{}p{0.98\textwidth}@{}}{\scriptsize $^\dagger$Gaia DR3 orbit with $1.65\times$ pre-widened starting covariance; VSX lists $P=29.9494\text{ d}$ ($2/3$ of true period). $^\ddagger$ExoFOP TOI~706.01 lists $12\times$ our period. \code{1928636857906030080} appears only in the unvetted automated list of Kostov et al.~\cite{Kostov2025}.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.60\textwidth,
+  height=5.2cm,
+  xmin=-22, xmax=42,
+  ymin=0.35, ymax=6.65,
+  xlabel={Offset from new ledger prediction (days)},
+  ytick={1,2,3,4,5,6},
+  yticklabels={
+    {\scriptsize \code{1114170321094594688} (2027-12-03, seen)},
+    {\scriptsize \code{1114170321094594688} (2027-04-14, unseen)},
+    {\scriptsize \code{1928636857906030080} (2028-04-19, seen)},
+    {\scriptsize \code{1928636857906030080} (2027-03-28, unseen)},
+    {\scriptsize \code{5060890982857559424} (2027-05-28, seen)},
+    {\scriptsize \code{5060890982857559424} (2027-01-29, seen)}
+  },
+  xtick={-20,-10,0,10,20},
+  xmajorgrids=true,
+  grid style={dashed,gray!30},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\footnotesize,draw=gray!60,fill=white,/tikz/every even column/.style={column sep=10pt}},
+]
+\addlegendimage{area legend,fill=gray!35,draw=gray!60}
+\addlegendentry{Earlier frozen $3\sigma$ window}
+\addlegendimage{area legend,fill=blue!65!black,draw=blue!75!black}
+\addlegendentry{Sharpened ledger $3\sigma$ window}
+
+% Zero reference line and star separators
+\draw[gray!60,thin] (axis cs:0,0.4) -- (axis cs:0,6.6);
+\draw[gray!45,thin] (axis cs:-22,2.5) -- (axis cs:42,2.5);
+\draw[gray!45,thin] (axis cs:-22,4.5) -- (axis cs:42,4.5);
+
+% Row 6: 506089... conj 0 (2027-01-29, seen)
+\fill[gray!35] (axis cs:-1.945,5.75) rectangle (axis cs:1.647,6.25);
+\fill[blue!65!black] (axis cs:-1.188,5.88) rectangle (axis cs:1.188,6.12);
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,6.0) {$\pm 1.8 \to \pm 1.2\text{ d}$};
+
+% Row 5: 506089... conj 1 (2027-05-28, seen)
+\fill[gray!35] (axis cs:-8.669,4.75) rectangle (axis cs:8.171,5.25);
+\fill[blue!65!black] (axis cs:-1.897,4.88) rectangle (axis cs:1.897,5.12);
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,5.0) {$\pm 8.4 \to \pm 1.9\text{ d}$};
+
+% Row 4: 192863... conj 1 (2027-03-28, unseen)
+\fill[gray!35] (axis cs:-17.745,3.75) rectangle (axis cs:24.509,4.25);
+\fill[blue!65!black] (axis cs:-7.314,3.88) rectangle (axis cs:7.314,4.12);
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,4.0) {$\pm 21.1 \to \pm 7.3\text{ d}$};
+
+% Row 3: 192863... conj 0 (2028-04-19, seen)
+\fill[gray!35] (axis cs:-1.480,2.75) rectangle (axis cs:2.020,3.25);
+\fill[blue!65!black] (axis cs:-0.679,2.88) rectangle (axis cs:0.679,3.12);
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,3.0) {$\pm 1.8 \to \pm 0.7\text{ d}$};
+
+% Row 2: 111417... conj 1 (2027-04-14, unseen)
+\fill[gray!35] (axis cs:-9.252,1.75) rectangle (axis cs:8.004,2.25);
+\fill[blue!65!black] (axis cs:-2.291,1.88) rectangle (axis cs:2.291,2.12);
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,2.0) {$\pm 8.6 \to \pm 2.3\text{ d}$};
+
+% Row 1: 111417... conj 0 (2027-12-03, seen)
+\fill[gray!35] (axis cs:-1.795,0.75) rectangle (axis cs:1.553,1.25);
+\fill[blue!65!black] (axis cs:-0.794,0.88) rectangle (axis cs:0.794,1.12);
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,1.0) {$\pm 1.7 \to \pm 0.8\text{ d}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Comparison of earlier frozen $3\sigma$ timing windows (gray) versus sharpened full-covariance ledger $3\sigma$ windows (blue) at both conjunctions for all three Group~A stars (no earlier eclipse report found). Even at conjunctions without a previously observed eclipse, full-covariance period refinement compresses $3\sigma$ intervals by up to $4.4\times$.}
+\label{fig:windows}
+\end{figure}
+
+Table~\ref{tab:ledger} lists all 18 ledger entries, and Figure~\ref{fig:windows} illustrates the window compression achieved for the three Group~A targets.
+
+\paragraph{Frozen 2027--2029 grading contract and archival trial.}
+Every 2027--2029 event will be graded by the hash-locked program in \code{ledger-code.tar} (SHA-256 \code{35d10c0c...}): a window yields \code{HIT} if a detected dip matches prior depth and duration bounds at that conjunction, \code{MISS} if no dip occurs despite $\ge 95\%$ recovery of planted eclipses, and \code{UNDECIDED} otherwise (including all 7 unseen conjunctions). An entry is \code{confirmed} upon one \code{HIT}, \code{refuted} upon two \code{MISS} events at the same conjunction or one \code{MISS} in full-window TESS coverage, \code{both} (counted as neither) if both trigger, and \code{open} otherwise.
+In a dual-ISA archival replay trial (digest \code{6772cca49fe924b7}) leaving each of 63 archival eclipses out in turn, the frozen grader returned 60 \code{HIT} and 3 \code{UNDECIDED} (two sole-conjunction eclipses, one shallow dip); phase-shifted windows returned 0 \code{HIT} and 5 \code{MISS} (58 \code{UNDECIDED}, mostly uncovered). Replaying full ground-survey archives shifted forward by integer periods confirmed 10/18 stars (8 open), versus 0/18 confirmed at wrong phases. All 14 tamper and double-counting negative controls of the build script triggered as required. One operational caveat is disclosed explicitly: the ZTF downloader in \code{ledger\_fetch.py} remained untested at freeze time because the remote ZTF endpoint did not respond; rule-preserving downloader repairs are explicitly permitted and logged by the ledger schema. Table~\ref{tab:jan2027} gives the immediate January~2027 schedule (11 frozen eclipses, 9 at seen conjunctions), culminating in the Group~A test of Gaia DR3~5060890982857559424 on January~29.
+
+\begin{table}[htbp]
+\centering
+\caption{Immediate January~2027 frozen test calendar from \code{OBSERVATORY\_LEDGER\_2027\_2029.json} (11 of 34 Q1~2027 eclipses; Earth-seen UTC assuming no leap second after 2026). The Group~A target \code{5060890982857559424} (TIC~423782255) is highlighted.}
+\label{tab:jan2027}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrcrrl@{}}
+\toprule
+Mid-eclipse (UTC) & $3\sigma$ Window (UTC) & Gaia DR3 ID & Grp & $G$ & Dec & Expected depth \\
+\midrule
+2027-01-04 21:30 & 01-04 14:36--01-05 04:23 & 4749907416157959424 & B & 10.5 & $-48^\circ$ & none seen here yet \\
+2027-01-07 16:25 & 01-07 12:15--01-07 20:35 & 5267683998775216256 & B & 12.2 & $-70^\circ$ & TESS 6.6\%; ground 0.06 mag \\
+2027-01-08 04:44 & 01-08 02:32--01-08 06:55 & 1097717538333601408 & B & 8.9 & $+70^\circ$ & TESS 7.9\%; ground 0.06 mag \\
+2027-01-08 19:15 & 01-08 14:53--01-08 23:38 & 146197633037335168 & B & 9.7 & $+24^\circ$ & TESS 4.0\% \\
+2027-01-11 23:37 & 01-11 22:38--01-12 00:36 & 4749907416157959424 & B & 10.5 & $-48^\circ$ & TESS 7.9\%; ground 0.11 mag \\
+2027-01-12 19:50 & 01-12 17:34--01-12 22:06 & 4717010440571565440 & B & 12.7 & $-60^\circ$ & TESS 27.2\%; ground 0.59 mag \\
+2027-01-19 21:57 & 01-18 22:42--01-20 21:12 & 2168630078407021696 & B & 11.3 & $+49^\circ$ & ground 0.10 mag \\
+2027-01-20 08:39 & 01-20 00:04--01-20 17:15 & 5606547645608187520 & B & 13.1 & $-29^\circ$ & ground 0.19 mag \\
+2027-01-25 09:31 & 01-25 08:32--01-25 10:29 & 4785405080341786368 & B & 8.7 & $-50^\circ$ & TESS 0.4\% \\
+\textbf{2027-01-29 17:20} & \textbf{01-28 12:49--01-30 21:51} & \textbf{5060890982857559424} & \textbf{A} & \textbf{10.7} & $\mathbf{-26^\circ}$ & \textbf{ground 0.26 mag} \\
+2027-01-31 10:19 & 01-31 03:25--01-31 17:13 & 4749907416157959424 & B & 10.5 & $-48^\circ$ & none seen here yet \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prospective 2 October 2026 TESS Sector 108 FFI Validation}
+\label{sec:october}
+
+Although QLP light curves for TESS Sectors 106--111 were not yet archived in December~2026, raw SPOC~\cite{Jenkins2016} full-frame image cutouts (TESScut) for Sector~108 were already public—providing an immediate prospective test of Group~A star Gaia DR3~5060890982857559424 (TIC~423782255, $G=10.67$), whose frozen ledger predicted a conjunction-1 eclipse on 2026 October~2 (Earth-seen mid-eclipse 04:02~UTC, $1\sigma=0.589\text{ d}$, ledger window 2026 September~29 16:52 to October~4 15:11~UTC).
+
+\subsection{Pre-Registered Sharper Fit, Check~1 Failure, and Check~1b/Check~2 Gates}
+
+Before requesting any TESS image of Sector~106 or later for TIC~423782255, we performed two independent pre-registration steps:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{All-visit sharper fit:} Because the ledger used only 4 dips exceeding the survey search threshold, we fitted a single strict-period double-trapezoid model directly to all 4,135 archival ASAS-SN visits (2014--2026, $V$ and $g$) together with the Gaia DR4 orbital prior. This revealed dimming across 10 cycles ($\Delta\ln\mathcal{L}=159$ and $416$ at the two predicted phases versus $\le 10$ across 53--54 shifted phases), yielding $P=238.376\pm 0.008\text{ d}$ and compressing the October~2026 $1\sigma$ timing uncertainty from $0.589\text{ d}$ to $0.100\text{ d}$: predicted mid-eclipse 2026-10-02~17:20 in $\mathrm{BJD}_{\mathrm{TDB}}-69\text{ s}$ (pre-registered 99\% interval 11:10--22:00, i.e., $\mathrm{BJD}_{\mathrm{TDB}}\;2461315.9661\text{--}2461316.4175$).
+  \item \textbf{FFI extraction recipe validation and Check~1 failure:} Light-curve extraction from raw TESS FFI cutouts is standard~\cite{Feinstein2019}. We tested our frozen aperture/background recipe (\code{ffi\_light.py}) on 25 known dips across unrestricted fields (\textbf{Check~1}, requiring $\ge 23$ recovered and $\le 2$ spurious dips). \textbf{Check~1 failed} at 22/25 recovered (zero spurious), owing to crowded fields and one faint target under bright sky. Rather than tuning the recipe on those stars, we explicitly restricted the recipe's claimed scope to \emph{bright isolated stars} ($8.5 \le G \le 12.5$ with $\ge 90\%$ of Gaia flux within $63''$) and tested it unchanged on 25 fresh dips of such stars (\textbf{Check~1b}): it passed at both exact boundaries (23/25 recovered, 2 additional real dips missed in QLP gaps; one missed dip lay $0.002\text{ d}$ from a QLP gap-shifted epoch, one appeared only in QLP). \textbf{Check~2} in Sector~108 then passed all three live controls: Group~B star \code{5130599809602268544} (\code{HIT} within 2~minutes of ledger prediction) plus known binaries \code{2884529452226787840} (6/6) and \code{5715872155474992256} (4/4). Rehearsing the full grader on six stand-in stars on the same CCD gave 6/6 \code{FAILS} as-is and 117/120 \code{HOLDS} (3 \texttt{NO ANSWER}) with planted eclipses.
+\end{enumerate}
+
+The complete protocol—recipe, 12 catalogue-selected comparison stars on Camera~2 CCD~4, and grading rules—was hash-frozen (\code{IMAGE\_RULES.json}, SHA-256 \code{8408a191...}) prior to downloading TIC~423782255.
+
+\subsection{Graded \texttt{HOLDS} Result, CCD-Edge Bias Correction, and 29 January 2027 Forecast}
+
+The one-shot grade (executed on \code{aarch64} and replayed from stored curves on \code{x86\_64} with bit-identical canonical digest \code{a46c31e7d1211bed}) returned \textbf{\code{HOLDS}} on the primary ledger test and \textbf{\code{YES}} on the secondary sharper-fit test:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Timing precision (+14~min from sharper fit; $0.95\sigma$ from base ledger):} The unchanged ledger grader detected a $6.4\%$ dip inside the accepted $[2.54\%,15.9\%]$ depth band. The trapezoid fit yields mid-eclipse $\mathrm{BJD}_{\mathrm{TDB}} = 2461316.2325 \pm 0.0006$ (2026-10-02~17:34 in $\mathrm{BJD}_{\mathrm{TDB}}-69\text{ s}$, or 17:28~UTC seen from Earth after the 5-minute light-travel offset)—exactly \textbf{14~minutes} after the pre-registered sharper fit (17:20 in the same scale, inside its 99\% interval) and \textbf{13.4~hours} ($0.95\sigma$) after the frozen base ledger prediction (04:02~UTC).
+  \item \textbf{CCD-edge sky-pixel bias (post-grade correction):} As shown in Figure~\ref{fig:october}, the graded light curve gave a fit depth of $6.86\%$ ($87.5\%$ planted recovery). Post-grade inspection revealed that TIC~423782255 sits at the edge of Camera~2 CCD~4: 44 of 121 cutout pixels (4 full rows) lie beyond the active silicon and read identically $0$, which the frozen recipe mistook for dark sky, under-subtracting the $\sim 89\,e^-\,\mathrm{s}^{-1}$ background. Excluding zero-median off-CCD pixels (post-grade, never altering the frozen verdict) restores the eclipse depth to \textbf{$\mathbf{7.55 \pm 0.02\%}$} (stable at $7.52\%\text{--}7.60\%$ across aperture radii $1.0\text{--}3.0\text{ px}$), total duration $0.954\pm 0.003\text{ d}$ ($22.9\text{ h}$), flat bottom $0.288\pm 0.003\text{ d}$ ($6.9\text{ h}$), and planted recovery $99\%$. An independent supervisor program (whose pre-frozen version shared the same edge-pixel fault) agreed after masking off-CCD pixels: $\mathrm{BJD}_{\mathrm{TDB}} = 2461316.2324\pm 0.0007$, depth $7.6\%$, duration $0.952\text{ d}$.
+  \item \textbf{Centroid, comparison stars, and coincidence audit:} The lost flux is localized within $0.046\text{ px}$ ($\approx 1''$; $0.01\text{ px}$ in the supervisor check) of TIC~423782255, with all bright PSF pixels losing $7\text{--}8\%$ and centroid motion $<0.0012\text{ px}$; the brightest neighbour within $145''$ contributes $\sim 1\%$ flux, incapable of producing a $7.55\%$ dip. None of the 12 same-CCD comparison stars varies by more than $0.014\%$ during the eclipse (Figure~\ref{fig:october}, lower panel). Remarkably, Check~2 control star \code{5130599809602268544} eclipsed within $\sim 1\text{ min}$ of the same epoch; this is a verified astrophysical coincidence predicted to within $2\text{ min}$ by the frozen ledger, occurring on a different camera (Camera~1 vs Camera~2) with a distinct $2.4\%$ / $0.29\text{ d}$ profile and zero dimming ($<0.11\%$) across all 24 comparison stars.
+  \item \textbf{Quick-look tool and forward scope:} The dead-pixel-aware script \code{tool/tess\_images.py} reproduces all 25 Check~1b light curves byte-for-byte (none had off-CCD pixels) and applies cleanly to 10 of 18 ledger stars meeting the bright-isolated criteria. Refitting ASAS-SN + Gaia DR4 + the October~2026 TESS epoch refines the period to $P = 238.3759 \pm 0.0033\text{ d}$ and predicts the next deep primary eclipse ($\sim 0.26\text{ mag}$ in $g$, duration $\sim 0.61\text{ d}$) for \textbf{2027 January~29 22:07~UTC} Earth-seen (68\%: 20:57--23:23~UTC; 95\%: 19:49--00:34~UTC on January~30), standing beside the unchanged frozen ledger grading window (17:20~UTC, $3\sigma$ January~28 12:49 to January~30 21:51~UTC). We emphasize that the October~2026 eclipse is a single prospective event of one star and counts in no 2027--2029 frozen grade.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=lcplot,
+  width=0.79\textwidth,
+  height=5.3cm,
+  xmin=-0.52, xmax=4.88,
+  ymin=91.3, ymax=101.2,
+  ylabel={Normalized flux (\%)},
+  xtick={0,1,2,3,4},
+  xticklabels={},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  legend style={at={(0.02,0.05)},anchor=south west,font=\scriptsize,draw=gray!60,fill=white,fill opacity=0.92,text opacity=1},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title={\footnotesize\bfseries Gaia DR3 5060890982857559424 (TIC 423782255) in Raw TESS Sector 108 FFIs (30-min Means)},
+  title style={yshift=-2pt},
+]
+% Frozen ledger window: -0.2971 to 4.6326
+\fill[blue!7] (axis cs:-0.2971,91.3) rectangle (axis cs:4.6326,101.2);
+% Pre-registered sharper 99% window: 2.4617 to 2.9131
+\fill[blue!22] (axis cs:2.4617,91.3) rectangle (axis cs:2.9131,101.2);
+% Vertical prediction markers with non-overlapping horizontal callouts
+\draw[gray!75,dashed,thick] (axis cs:2.1678,91.3) -- (axis cs:2.1678,101.2);
+\draw[red!70!black,densely dotted,thick] (axis cs:2.7181,91.3) -- (axis cs:2.7181,101.2);
+\node[anchor=east,font=\scriptsize,text=gray!55!black,fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] (ledlbl) at (axis cs:1.85,98.3) {Base ledger (04:02 UTC)};
+\draw[->,gray!65!black,thin] (ledlbl.east) -- (axis cs:2.14,98.3);
+\node[anchor=west,font=\scriptsize,text=red!70!black,fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] (shplbl) at (axis cs:3.25,94.0) {Sharper fit (+14 min)};
+\draw[->,red!70!black,thin] (shplbl.west) -- (axis cs:2.75,94.0);
+
+% Legend proxies for shaded bands
+\addlegendimage{area legend,fill=blue!7,draw=blue!25}
+\addlegendentry{Frozen ledger window (29 Sep--4 Oct)}
+\addlegendimage{area legend,fill=blue!22,draw=blue!45}
+\addlegendentry{Pre-registered sharper 99\% range}
+
+% As-graded curve (with 44 off-CCD zero pixels)
+\addplot[only marks,mark=*,mark size=1.0pt,color=gray!75] coordinates {
+(-0.4949,100.356)
+(-0.4740,100.368)
+(-0.4532,100.302)
+(-0.4324,100.275)
+(-0.4115,100.284)
+(-0.3907,100.283)
+(-0.3699,100.235)
+(-0.3490,100.218)
+(-0.3282,100.173)
+(-0.3074,100.169)
+(-0.2865,100.183)
+(-0.2657,100.177)
+(-0.2448,100.126)
+(-0.2240,100.164)
+(-0.2032,100.109)
+(-0.1823,100.123)
+(-0.1615,100.112)
+(-0.1407,100.044)
+(-0.1198,100.057)
+(-0.0990,100.059)
+(-0.0782,100.093)
+(-0.0573,100.027)
+(-0.0365,100.038)
+(-0.0157,100.041)
+(0.0052,100.051)
+(0.0260,100.020)
+(0.0468,100.032)
+(0.0677,100.009)
+(0.0885,100.028)
+(0.1093,100.060)
+(0.1302,100.004)
+(0.1510,99.998)
+(0.1718,99.983)
+(0.1927,100.002)
+(0.2135,100.006)
+(0.2343,100.003)
+(0.2552,100.029)
+(0.2760,100.065)
+(0.2968,100.019)
+(0.3177,100.006)
+(0.3385,99.992)
+(0.3593,100.009)
+(0.3802,99.992)
+(0.4010,100.000)
+(0.4218,100.022)
+(0.4427,99.995)
+(0.4635,100.002)
+(0.4843,100.018)
+(0.5052,100.009)
+(0.5260,99.987)
+(0.5468,100.019)
+(0.5677,100.051)
+(0.5885,99.987)
+(0.6094,100.004)
+(0.6302,99.987)
+(0.6510,99.983)
+(0.6719,99.983)
+(0.6927,100.011)
+(0.7135,100.008)
+(0.7344,99.969)
+(0.7552,100.030)
+(0.7760,99.985)
+(0.7969,100.068)
+(0.8177,100.034)
+(0.8385,100.031)
+(0.8594,100.020)
+(0.8802,100.029)
+(0.9010,100.020)
+(0.9219,99.978)
+(0.9427,100.011)
+(0.9635,100.035)
+(0.9844,99.978)
+(1.0052,100.040)
+(1.0260,99.967)
+(1.0469,99.994)
+(1.0677,100.040)
+(1.0885,100.044)
+(1.1094,99.990)
+(1.1302,99.987)
+(1.1510,100.027)
+(1.1719,99.965)
+(1.1927,100.004)
+(1.2135,99.980)
+(1.2344,99.986)
+(1.2552,99.991)
+(1.2760,99.978)
+(1.2969,99.978)
+(1.3177,100.017)
+(1.3385,99.969)
+(1.3594,100.007)
+(1.3802,100.022)
+(1.4010,99.973)
+(1.4219,99.965)
+(1.4426,99.998)
+(1.4634,99.986)
+(1.4843,100.012)
+(1.5051,99.990)
+(1.5260,100.020)
+(1.5468,100.001)
+(1.5676,100.008)
+(1.5885,100.004)
+(1.6093,99.958)
+(1.6301,100.035)
+(1.6510,100.009)
+(1.6718,99.961)
+(1.6926,99.976)
+(1.7135,100.025)
+(1.7343,100.026)
+(1.7551,100.019)
+(1.7760,99.992)
+(1.7968,99.981)
+(1.8176,99.950)
+(1.8385,99.978)
+(1.8593,100.009)
+(1.8801,99.992)
+(1.9010,100.000)
+(1.9218,99.959)
+(1.9426,99.966)
+(1.9635,100.010)
+(1.9843,99.986)
+(2.0051,100.004)
+(2.0260,99.968)
+(2.0468,100.049)
+(2.0676,99.964)
+(2.0885,99.998)
+(2.1093,100.010)
+(2.1301,99.987)
+(2.1510,99.995)
+(2.1718,99.958)
+(2.1926,99.978)
+(2.2135,99.970)
+(2.2343,99.933)
+(2.2551,99.700)
+(2.2760,99.452)
+(2.2968,99.131)
+(2.3176,98.716)
+(2.3385,98.343)
+(2.3593,97.818)
+(2.3801,97.392)
+(2.4010,96.899)
+(2.4218,96.439)
+(2.4427,95.941)
+(2.4635,95.455)
+(2.4843,95.081)
+(2.5052,94.621)
+(2.5260,94.273)
+(2.5468,93.933)
+(2.5677,93.574)
+(2.5885,93.396)
+(2.6093,93.276)
+(2.6302,93.172)
+(2.6510,93.087)
+(2.6718,92.999)
+(2.6927,92.987)
+(2.7135,92.986)
+(2.7343,93.001)
+(2.7552,92.980)
+(2.7760,93.022)
+(2.7968,93.017)
+(2.8177,93.072)
+(2.8385,93.208)
+(2.8593,93.357)
+(2.8802,93.521)
+(2.9010,93.762)
+(2.9218,94.077)
+(2.9427,94.494)
+(2.9635,94.870)
+(2.9843,95.314)
+(3.0052,95.659)
+(3.0260,96.170)
+(3.0468,96.714)
+(3.0677,97.147)
+(3.0885,97.686)
+(3.1093,98.098)
+(3.1312,98.537)
+(3.1510,98.986)
+(3.1718,99.269)
+(3.1927,99.565)
+(3.2135,99.835)
+(3.2343,99.960)
+(3.2552,99.995)
+(3.2760,99.990)
+(3.2968,99.923)
+(3.3177,99.760)
+(3.3385,99.932)
+(3.3593,99.988)
+(3.3802,99.980)
+(3.4010,100.052)
+(3.4219,99.991)
+(3.4427,100.012)
+(3.4635,99.977)
+(3.4844,100.012)
+(3.5052,99.989)
+(3.5260,99.950)
+(3.5469,99.987)
+(3.5677,99.892)
+(3.5885,99.951)
+(3.6094,99.990)
+(3.6302,99.979)
+(3.6510,99.940)
+(3.6719,99.934)
+(3.6927,99.972)
+(3.7135,99.954)
+(3.7344,99.949)
+(3.7552,100.002)
+(3.7760,99.947)
+(3.7969,100.006)
+(3.8177,99.929)
+(3.8385,99.943)
+(3.8594,100.015)
+(3.8802,99.967)
+(3.9010,99.970)
+(3.9219,99.932)
+(3.9427,99.949)
+(3.9635,99.978)
+(3.9847,99.977)
+(4.0052,99.973)
+(4.0260,100.018)
+(4.0469,99.994)
+(4.0677,99.812)
+(4.0885,99.945)
+(4.1094,99.922)
+(4.1302,99.956)
+(4.1510,99.952)
+(4.1719,99.970)
+(4.1927,99.965)
+(4.2135,99.901)
+(4.2343,99.944)
+(4.2551,99.999)
+(4.2759,99.976)
+(4.2968,100.032)
+(4.3176,99.951)
+(4.3375,99.973)
+(4.3593,99.975)
+(4.3790,99.954)
+(4.3986,100.036)
+(4.4218,99.973)
+(4.4415,100.025)
+(4.4573,100.027)
+(4.4854,99.912)
+(4.5051,100.002)
+(4.5265,99.952)
+(4.5491,99.921)
+(4.5676,99.992)
+(4.5885,100.024)
+(4.6099,100.003)
+(4.6301,99.958)
+(4.6493,99.991)
+(4.6709,99.967)
+(4.6926,99.966)
+(4.7135,99.909)
+(4.7366,99.982)
+(4.7551,99.946)
+(4.7760,99.924)
+(4.7899,99.806)
+(4.8211,99.744)
+(4.8373,100.007)
+};
+\addlegendentry{As graded (6.86\% depth, edge-pixel bias)}
+
+% Post-grade dead-pixel-excluded curve
+\addplot[only marks,mark=*,mark size=1.2pt,color=blue!68!black] coordinates {
+(-0.4949,100.027)
+(-0.4740,100.034)
+(-0.4532,100.030)
+(-0.4324,100.015)
+(-0.4115,100.008)
+(-0.3907,100.046)
+(-0.3699,100.049)
+(-0.3490,100.032)
+(-0.3282,99.990)
+(-0.3074,99.950)
+(-0.2865,100.012)
+(-0.2657,100.062)
+(-0.2448,100.007)
+(-0.2240,100.011)
+(-0.2032,100.019)
+(-0.1823,100.049)
+(-0.1615,100.045)
+(-0.1407,99.964)
+(-0.1198,100.020)
+(-0.0990,100.020)
+(-0.0782,100.075)
+(-0.0573,99.999)
+(-0.0365,100.001)
+(-0.0157,100.002)
+(0.0052,100.051)
+(0.0260,100.011)
+(0.0468,100.018)
+(0.0677,100.005)
+(0.0885,100.035)
+(0.1093,100.033)
+(0.1302,100.015)
+(0.1510,99.993)
+(0.1718,99.968)
+(0.1927,100.007)
+(0.2135,100.010)
+(0.2343,99.976)
+(0.2552,100.032)
+(0.2760,100.081)
+(0.2968,100.005)
+(0.3177,99.970)
+(0.3385,99.987)
+(0.3593,100.032)
+(0.3802,99.992)
+(0.4010,99.997)
+(0.4218,100.046)
+(0.4427,100.012)
+(0.4635,100.005)
+(0.4843,100.018)
+(0.5052,99.991)
+(0.5260,99.966)
+(0.5468,99.992)
+(0.5677,100.040)
+(0.5885,99.971)
+(0.6094,99.997)
+(0.6302,99.977)
+(0.6510,99.962)
+(0.6719,100.002)
+(0.6927,100.014)
+(0.7135,99.996)
+(0.7344,99.941)
+(0.7552,100.038)
+(0.7760,99.991)
+(0.7969,100.069)
+(0.8177,100.004)
+(0.8385,100.030)
+(0.8594,100.022)
+(0.8802,100.027)
+(0.9010,99.986)
+(0.9219,99.983)
+(0.9427,100.003)
+(0.9635,100.060)
+(0.9844,99.960)
+(1.0052,100.045)
+(1.0260,99.966)
+(1.0469,99.997)
+(1.0677,100.055)
+(1.0885,100.051)
+(1.1094,100.007)
+(1.1302,99.998)
+(1.1510,100.038)
+(1.1719,99.961)
+(1.1927,99.980)
+(1.2135,99.972)
+(1.2344,99.992)
+(1.2552,100.026)
+(1.2760,99.966)
+(1.2969,99.980)
+(1.3177,100.012)
+(1.3385,99.965)
+(1.3594,100.005)
+(1.3802,100.037)
+(1.4010,99.960)
+(1.4219,99.938)
+(1.4426,100.030)
+(1.4634,99.974)
+(1.4843,100.008)
+(1.5051,100.017)
+(1.5260,100.011)
+(1.5468,99.975)
+(1.5676,100.015)
+(1.5885,100.014)
+(1.6093,100.000)
+(1.6301,100.053)
+(1.6510,100.013)
+(1.6718,99.945)
+(1.6926,99.985)
+(1.7135,100.030)
+(1.7343,100.007)
+(1.7551,100.004)
+(1.7760,100.001)
+(1.7968,99.993)
+(1.8176,99.958)
+(1.8385,99.996)
+(1.8593,100.018)
+(1.8801,99.998)
+(1.9010,99.998)
+(1.9218,99.966)
+(1.9426,99.935)
+(1.9635,100.024)
+(1.9843,100.005)
+(2.0051,100.013)
+(2.0260,99.973)
+(2.0468,100.072)
+(2.0676,99.970)
+(2.0885,100.045)
+(2.1093,100.021)
+(2.1301,99.987)
+(2.1510,100.041)
+(2.1718,99.974)
+(2.1926,99.974)
+(2.2135,99.960)
+(2.2343,99.929)
+(2.2551,99.659)
+(2.2760,99.422)
+(2.2968,99.049)
+(2.3176,98.619)
+(2.3385,98.157)
+(2.3593,97.608)
+(2.3801,97.125)
+(2.4010,96.576)
+(2.4218,96.078)
+(2.4427,95.550)
+(2.4635,95.008)
+(2.4843,94.598)
+(2.5052,94.087)
+(2.5260,93.726)
+(2.5468,93.307)
+(2.5677,92.920)
+(2.5885,92.726)
+(2.6093,92.598)
+(2.6302,92.495)
+(2.6510,92.402)
+(2.6718,92.310)
+(2.6927,92.281)
+(2.7135,92.283)
+(2.7343,92.295)
+(2.7552,92.298)
+(2.7760,92.323)
+(2.7968,92.348)
+(2.8177,92.340)
+(2.8385,92.552)
+(2.8593,92.590)
+(2.8802,92.892)
+(2.9010,93.150)
+(2.9218,93.478)
+(2.9427,93.975)
+(2.9635,94.369)
+(2.9843,94.825)
+(3.0052,95.199)
+(3.0260,95.817)
+(3.0468,96.398)
+(3.0677,96.859)
+(3.0885,97.453)
+(3.1093,97.899)
+(3.1312,98.396)
+(3.1510,98.874)
+(3.1718,99.176)
+(3.1927,99.512)
+(3.2135,99.806)
+(3.2343,99.961)
+(3.2552,99.976)
+(3.2760,99.973)
+(3.2968,99.923)
+(3.3177,99.723)
+(3.3385,99.905)
+(3.3593,99.993)
+(3.3802,99.963)
+(3.4010,100.017)
+(3.4219,99.987)
+(3.4427,100.005)
+(3.4635,99.960)
+(3.4844,100.008)
+(3.5052,99.978)
+(3.5260,99.910)
+(3.5469,99.970)
+(3.5677,99.871)
+(3.5885,99.920)
+(3.6094,99.959)
+(3.6302,99.962)
+(3.6510,99.953)
+(3.6719,99.903)
+(3.6927,99.977)
+(3.7135,99.924)
+(3.7344,99.952)
+(3.7552,99.983)
+(3.7760,99.965)
+(3.7969,99.977)
+(3.8177,99.913)
+(3.8385,99.911)
+(3.8594,100.049)
+(3.8802,99.959)
+(3.9010,99.955)
+(3.9219,99.917)
+(3.9427,99.939)
+(3.9635,99.961)
+(3.9847,99.977)
+(4.0052,99.968)
+(4.0260,100.020)
+(4.0469,99.986)
+(4.0677,99.810)
+(4.0885,99.896)
+(4.1094,99.894)
+(4.1302,99.940)
+(4.1510,99.951)
+(4.1719,99.936)
+(4.1927,99.947)
+(4.2135,99.873)
+(4.2343,99.919)
+(4.2551,99.960)
+(4.2759,99.930)
+(4.2968,100.024)
+(4.3176,99.929)
+(4.3375,99.924)
+(4.3593,99.951)
+(4.3790,99.971)
+(4.3986,100.049)
+(4.4218,99.890)
+(4.4415,100.020)
+(4.4573,99.988)
+(4.4854,99.897)
+(4.5051,99.951)
+(4.5265,99.946)
+(4.5491,99.862)
+(4.5676,99.973)
+(4.5885,99.997)
+(4.6099,99.976)
+(4.6301,99.960)
+(4.6493,99.935)
+(4.6709,99.939)
+(4.6926,99.906)
+(4.7135,99.859)
+(4.7366,99.970)
+(4.7551,99.906)
+(4.7760,99.883)
+(4.7899,99.723)
+(4.8211,99.675)
+(4.8373,99.990)
+};
+\addlegendentry{Off-CCD pixels masked (7.55 $\pm$ 0.02\%)}
+\end{axis}
+
+\begin{axis}[
+  at={(lcplot.below south west)},
+  anchor=above north west,
+  yshift=-5pt,
+  width=0.79\textwidth,
+  height=2.5cm,
+  xmin=-0.52, xmax=4.88,
+  ymin=99.35, ymax=100.90,
+  ytick={99.5,100.0,100.5},
+  ylabel={12 comp. (\%)},
+  xlabel={UTC date seen from Earth (2026)},
+  xtick={0,1,2,3,4},
+  xticklabels={30 Sep, 1 Oct, 2 Oct, 3 Oct, 4 Oct},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  legend style={at={(0.50,0.94)},anchor=north,legend columns=2,font=\scriptsize,draw=gray!60,fill=white,fill opacity=0.92,text opacity=1,/tikz/every even column/.style={column sep=8pt}},
+]
+\fill[blue!7] (axis cs:-0.2971,99.45) rectangle (axis cs:4.6326,100.55);
+\fill[blue!22] (axis cs:2.4617,99.45) rectangle (axis cs:2.9131,100.55);
+% Min-max envelope across all 12 same-CCD comparison stars
+\addplot[fill=gray!35,draw=none] coordinates {
+(-0.4948,100.489)
+(-0.4531,100.413)
+(-0.4115,100.420)
+(-0.3698,100.348)
+(-0.3281,100.310)
+(-0.2865,100.248)
+(-0.2448,100.266)
+(-0.2031,100.181)
+(-0.1615,100.131)
+(-0.1198,100.085)
+(-0.0781,100.069)
+(-0.0365,100.082)
+(0.0052,100.066)
+(0.0469,100.069)
+(0.0885,100.067)
+(0.1302,100.077)
+(0.1719,100.083)
+(0.2136,100.123)
+(0.2552,100.152)
+(0.2969,100.134)
+(0.3386,100.086)
+(0.3802,100.070)
+(0.4219,100.071)
+(0.4636,100.106)
+(0.5052,100.093)
+(0.5469,100.160)
+(0.5886,100.134)
+(0.6302,100.125)
+(0.6719,100.114)
+(0.7136,100.127)
+(0.7552,100.136)
+(0.7969,100.070)
+(0.8386,100.076)
+(0.8802,100.096)
+(0.9219,100.065)
+(0.9636,100.087)
+(1.0052,100.078)
+(1.0469,100.029)
+(1.0886,100.042)
+(1.1303,100.055)
+(1.1719,100.072)
+(1.2136,100.092)
+(1.2553,100.048)
+(1.2969,100.037)
+(1.3386,100.068)
+(1.3803,100.060)
+(1.4219,100.026)
+(1.4635,100.039)
+(1.5052,100.083)
+(1.5468,100.066)
+(1.5885,100.067)
+(1.6302,100.022)
+(1.6718,100.053)
+(1.7135,100.074)
+(1.7552,100.039)
+(1.7968,100.034)
+(1.8385,100.035)
+(1.8802,100.047)
+(1.9218,100.057)
+(1.9635,100.041)
+(2.0052,100.046)
+(2.0469,100.084)
+(2.0885,100.054)
+(2.1302,100.042)
+(2.1719,100.101)
+(2.2135,100.067)
+(2.2552,100.065)
+(2.2969,100.045)
+(2.3385,100.065)
+(2.3802,100.080)
+(2.4219,100.067)
+(2.4635,100.063)
+(2.5052,100.069)
+(2.5469,100.044)
+(2.5885,100.054)
+(2.6302,100.090)
+(2.6719,100.065)
+(2.7135,100.086)
+(2.7552,100.084)
+(2.7969,100.068)
+(2.8385,100.077)
+(2.8802,100.081)
+(2.9219,100.086)
+(2.9636,100.086)
+(3.0052,100.057)
+(3.0469,100.063)
+(3.0886,100.070)
+(3.1312,100.020)
+(3.1719,100.074)
+(3.2136,100.092)
+(3.2552,100.093)
+(3.2969,100.059)
+(3.3386,100.055)
+(3.3802,100.075)
+(3.4219,100.054)
+(3.4636,100.116)
+(3.5052,100.104)
+(3.5469,100.115)
+(3.5886,100.164)
+(3.6302,100.125)
+(3.6719,100.147)
+(3.7136,100.152)
+(3.7552,100.141)
+(3.7969,100.210)
+(3.8386,100.157)
+(3.8803,100.132)
+(3.9219,100.112)
+(3.9636,100.194)
+(4.0053,100.146)
+(4.0469,100.162)
+(4.0886,100.158)
+(4.1303,100.137)
+(4.1719,100.167)
+(4.2136,100.223)
+(4.2552,100.234)
+(4.2968,100.289)
+(4.3375,100.217)
+(4.3790,100.261)
+(4.4218,100.251)
+(4.4573,100.174)
+(4.5052,100.270)
+(4.5492,100.261)
+(4.5885,100.292)
+(4.6302,100.304)
+(4.6709,100.308)
+(4.7135,100.296)
+(4.7552,100.320)
+(4.7899,100.226)
+(4.8374,100.351)
+(4.8374,99.432)
+(4.7899,99.275)
+(4.7552,99.468)
+(4.7135,99.468)
+(4.6709,99.450)
+(4.6302,99.555)
+(4.5885,99.625)
+(4.5492,99.639)
+(4.5052,99.616)
+(4.4573,99.650)
+(4.4218,99.598)
+(4.3790,99.633)
+(4.3375,99.740)
+(4.2968,99.698)
+(4.2552,99.744)
+(4.2136,99.725)
+(4.1719,99.709)
+(4.1303,99.772)
+(4.0886,99.731)
+(4.0469,99.822)
+(4.0053,99.841)
+(3.9636,99.854)
+(3.9219,99.831)
+(3.8803,99.804)
+(3.8386,99.827)
+(3.7969,99.905)
+(3.7552,99.881)
+(3.7136,99.900)
+(3.6719,99.862)
+(3.6302,99.881)
+(3.5886,99.907)
+(3.5469,99.897)
+(3.5052,99.820)
+(3.4636,99.886)
+(3.4219,99.903)
+(3.3802,99.908)
+(3.3386,99.852)
+(3.2969,99.913)
+(3.2552,99.885)
+(3.2136,99.872)
+(3.1719,99.870)
+(3.1312,99.909)
+(3.0886,99.927)
+(3.0469,99.886)
+(3.0052,99.901)
+(2.9636,99.892)
+(2.9219,99.902)
+(2.8802,99.906)
+(2.8385,99.891)
+(2.7969,99.864)
+(2.7552,99.883)
+(2.7135,99.929)
+(2.6719,99.937)
+(2.6302,99.900)
+(2.5885,99.879)
+(2.5469,99.915)
+(2.5052,99.935)
+(2.4635,99.919)
+(2.4219,99.904)
+(2.3802,99.890)
+(2.3385,99.968)
+(2.2969,99.902)
+(2.2552,99.923)
+(2.2135,99.962)
+(2.1719,99.932)
+(2.1302,99.916)
+(2.0885,99.878)
+(2.0469,99.936)
+(2.0052,99.901)
+(1.9635,99.933)
+(1.9218,99.939)
+(1.8802,99.968)
+(1.8385,99.905)
+(1.7968,99.933)
+(1.7552,99.957)
+(1.7135,99.945)
+(1.6718,99.927)
+(1.6302,99.944)
+(1.5885,99.948)
+(1.5468,99.964)
+(1.5052,99.947)
+(1.4635,99.933)
+(1.4219,99.954)
+(1.3803,99.958)
+(1.3386,99.951)
+(1.2969,99.977)
+(1.2553,99.974)
+(1.2136,99.968)
+(1.1719,99.959)
+(1.1303,99.957)
+(1.0886,99.961)
+(1.0469,99.925)
+(1.0052,99.933)
+(0.9636,99.957)
+(0.9219,99.940)
+(0.8802,99.940)
+(0.8386,99.928)
+(0.7969,99.963)
+(0.7552,99.919)
+(0.7136,99.961)
+(0.6719,99.915)
+(0.6302,99.958)
+(0.5886,99.948)
+(0.5469,99.960)
+(0.5052,99.970)
+(0.4636,99.938)
+(0.4219,99.974)
+(0.3802,99.952)
+(0.3386,99.933)
+(0.2969,99.971)
+(0.2552,99.975)
+(0.2136,99.971)
+(0.1719,99.931)
+(0.1302,99.930)
+(0.0885,99.949)
+(0.0469,99.935)
+(0.0052,99.926)
+(-0.0365,99.925)
+(-0.0781,99.896)
+(-0.1198,99.918)
+(-0.1615,99.867)
+(-0.2031,99.909)
+(-0.2448,99.872)
+(-0.2865,99.914)
+(-0.3281,99.928)
+(-0.3698,99.919)
+(-0.4115,99.916)
+(-0.4531,99.905)
+(-0.4948,99.887)
+} -- cycle;
+\addlegendentry{Min--max (12 same-CCD stars)}
+\addplot[color=black!75,thick] coordinates {
+(-0.4948,100.058)
+(-0.4531,100.043)
+(-0.4115,100.036)
+(-0.3698,100.029)
+(-0.3281,100.030)
+(-0.2865,100.020)
+(-0.2448,100.013)
+(-0.2031,100.031)
+(-0.1615,100.008)
+(-0.1198,100.006)
+(-0.0781,99.993)
+(-0.0365,100.014)
+(0.0052,100.004)
+(0.0469,100.010)
+(0.0885,100.000)
+(0.1302,100.004)
+(0.1719,100.007)
+(0.2136,100.029)
+(0.2552,100.012)
+(0.2969,100.025)
+(0.3386,100.018)
+(0.3802,100.012)
+(0.4219,100.023)
+(0.4636,100.012)
+(0.5052,100.031)
+(0.5469,100.019)
+(0.5886,100.005)
+(0.6302,100.023)
+(0.6719,100.001)
+(0.7136,100.024)
+(0.7552,100.016)
+(0.7969,100.016)
+(0.8386,100.016)
+(0.8802,100.018)
+(0.9219,100.012)
+(0.9636,100.020)
+(1.0052,100.001)
+(1.0469,99.990)
+(1.0886,99.995)
+(1.1303,99.988)
+(1.1719,100.011)
+(1.2136,100.017)
+(1.2553,100.005)
+(1.2969,100.009)
+(1.3386,99.998)
+(1.3803,100.008)
+(1.4219,100.000)
+(1.4635,99.992)
+(1.5052,100.001)
+(1.5468,100.006)
+(1.5885,99.994)
+(1.6302,99.983)
+(1.6718,99.988)
+(1.7135,99.982)
+(1.7552,100.001)
+(1.7968,99.972)
+(1.8385,99.993)
+(1.8802,100.000)
+(1.9218,99.989)
+(1.9635,99.995)
+(2.0052,99.995)
+(2.0469,100.006)
+(2.0885,99.993)
+(2.1302,99.986)
+(2.1719,99.996)
+(2.2135,100.011)
+(2.2552,100.003)
+(2.2969,99.996)
+(2.3385,100.010)
+(2.3802,99.991)
+(2.4219,99.991)
+(2.4635,99.985)
+(2.5052,99.982)
+(2.5469,99.993)
+(2.5885,99.985)
+(2.6302,99.999)
+(2.6719,100.008)
+(2.7135,100.002)
+(2.7552,99.967)
+(2.7969,99.959)
+(2.8385,99.969)
+(2.8802,99.982)
+(2.9219,99.994)
+(2.9636,99.975)
+(3.0052,99.979)
+(3.0469,99.978)
+(3.0886,99.978)
+(3.1312,99.975)
+(3.1719,99.983)
+(3.2136,99.980)
+(3.2552,100.001)
+(3.2969,99.966)
+(3.3386,99.950)
+(3.3802,99.980)
+(3.4219,99.975)
+(3.4636,99.985)
+(3.5052,99.975)
+(3.5469,100.000)
+(3.5886,99.987)
+(3.6302,99.988)
+(3.6719,99.960)
+(3.7136,99.986)
+(3.7552,99.970)
+(3.7969,99.993)
+(3.8386,99.954)
+(3.8803,99.935)
+(3.9219,99.939)
+(3.9636,99.957)
+(4.0053,99.931)
+(4.0469,99.933)
+(4.0886,99.909)
+(4.1303,99.939)
+(4.1719,99.927)
+(4.2136,99.944)
+(4.2552,99.945)
+(4.2968,99.918)
+(4.3375,99.952)
+(4.3790,99.936)
+(4.4218,99.904)
+(4.4573,99.913)
+(4.5052,99.925)
+(4.5492,99.898)
+(4.5885,99.919)
+(4.6302,99.921)
+(4.6709,99.894)
+(4.7135,99.896)
+(4.7552,99.885)
+(4.7899,99.739)
+(4.8374,99.885)
+};
+\addlegendentry{Mean ($<0.014\%$ dip)}
+\end{axis}
+\end{tikzpicture}
+\caption{Prospective 2026 October~2 eclipse of Gaia DR3~5060890982857559424 (TIC~423782255) in raw TESS Sector~108 full-frame image cutouts (30-minute means, Earth-seen UTC). \emph{Top:} As-graded light curve (gray, $6.86\%$ depth due to 44 off-CCD zero pixels) and post-grade corrected light curve with zero pixels masked (blue, $7.55\pm 0.02\%$ depth, $0.954\text{ d}$ duration, $0.288\text{ d}$ flat bottom), inside both the hash-frozen ledger window and the pre-registered 99\% sharper-fit interval (+14~min from prediction). \emph{Bottom:} Min--max envelope and mean across all 12 catalogue-selected comparison stars on Camera~2 CCD~4, confirming instrumental stability to $<0.014\%$.}
+\label{fig:october}
+\end{figure}
+
+\section{Pure-Core Lean 4 Formalization of Observatory Audit Arithmetic}
+\label{sec:lean}
+
+To eliminate rounding ambiguity and implementation drift in the discrete accounting checks behind dated prediction tests, we developed \code{ObservatoryCert}: a self-contained Lean~4.37.0 library using only the core \code{Init} prelude (zero Mathlib, zero \code{sorry}, zero custom axioms, zero \code{native\_decide}, zero \code{unsafe}). All 168 public theorems across 13 modules compile with warnings treated as errors, report only standard Lean axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}) via \texttt{\#print axioms} in \code{Audit.lean}, and pass independent kernel replay under \texttt{lake env leanchecker -{}-fresh} (audit digest \code{5fbc7806b2676d60}).
+
+\paragraph{Relationship to prior formal work.}
+The underlying mathematics is classical: temporal non-interference~\cite{Fonseca2026}, dropping extreme ratio items~\cite{KaneKane2006}, threshold representation of the sum of $k$ largest values~\cite{OgryczakTamir2003,RockafellarUryasev2000}, Wilson score and Clopper--Pearson exact binomial tests~\cite{Wilson1927,ClopperPearson1934}, and split-conformal rank counting~\cite{Lei2018}. In Lean~4, exact binomial confidence intervals are already formalized with Mathlib in \code{StatClaim}~\cite{Manathunga2026}. \code{ObservatoryCert} adds a compact, zero-dependency integer kernel tailored to dated observatory audits, including exact leave-$k$-out rate extremes, explicit failure controls, and applied kernel checks on real count tables.
+
+\begin{table}[htbp]
+\centering
+\caption{Module inventory of \code{ObservatoryCert} (Lean~4.37.0, pure \code{Init}, 168 public theorems, 0 warnings, \texttt{leanchecker -{}-fresh} verified).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}M r Y@{}}
+\toprule
+Module & Thms & Formalized Integer Contract \\
+\midrule
+\code{ObservatoryCert/Sorting.lean} & 4 & Permutation and sortedness invariants for ascending/descending sorts \\
+\code{ObservatoryCert/Cutoff.lean} & 15 & Single-clock and two-clock (observation + release) temporal cutoff invariance, factorization iff, chunked streaming fold equivalence \\
+\code{ObservatoryCert/TopSum.lean} & 8 & Sum of at most $k$ nonnegative parts; exact threshold duality (\code{bestTau}) \\
+\code{ObservatoryCert/LeaveOut.lean} & 18 & Exact leave-$k$-out hit/null rate criteria, one-pass certificates, sound ratio lower bounds, denominator positivity, hit-share bounds \\
+\code{ObservatoryCert/Wilson.lean} & 2 & Integer equivalence between squared Wilson inequality and interval containment \\
+\code{ObservatoryCert/Binomial.lean} & 14 & Recursive exact binomial tails via word counting over $b^n$, fast row recurrence \\
+\code{ObservatoryCert/Coverage.lean} & 6 & Three-way equal-tailed coverage checker and Type-I error bounds \\
+\code{ObservatoryCert/Conformal.lean} & 3 & Finite-sample conformal rank count ($\ge m$ with ties; $=m$ when distinct) \\
+\code{ObservatoryCert/Controls.lean} & 15 & Explicit fail-closed counterexamples (boundary $<$/$\le$, two-clock leak, wrong recursion, Wilson vs exact disagreement, negative $\tau$) \\
+\code{ObservatoryCert/Extremes.lean} & 11 & Exact attained minimum hit rate and maximum null rate under $\le k$ removals; certificate exhaustion theorem \\
+\code{ObservatoryCert/TailSplit.lean} & 3 & Halved-range tail evaluation matching \code{coverageVerdict} for $N\sim 10^3$ \\
+\code{ObservatoryCert/Data.lean} & 59 & Kernel-checked leave-$k$-out tables for two 750-star count matrices (\code{REG1}, \code{ALL1}) \\
+\code{ObservatoryCert/CoverageCounts.lean} & 10 & Kernel-checked equal-tailed exact vs Wilson verdicts across 10 observatory coverage tables \\
+\midrule
+\textbf{Total (13 modules + \code{Audit.lean})} & \textbf{168} & \textbf{1:1 \texttt{\#print axioms} parity; standard axioms only; 0 Mathlib} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Key applied theorems and assumption sensitivity.}
+Table~\ref{tab:lean} inventories all 13 modules. Two concrete results illustrate why machine checking clarifies rather than replaces scientific judgment:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Exact leave-$k$-out robustness (\code{Data.lean}):} Across two 750-star window-count matrices (\code{REG1} and \code{ALL1}), Lean certifies that removing \emph{any} 6 stars leaves the hit-to-null rate ratio strictly above $4.5$ (\code{REG1}, exact worst hit rate $59/2469$, worst null rate $36/6917$, bound $4.591$) and above $6.8$ (\code{ALL1}, bound $6.884$); the ratio stays above $1$ after removing any 45 stars in \code{REG1} ($1.007$) and any 49 stars in \code{ALL1} ($1.082$), while companion controls (\code{reg1\_certificates\_end\_at\_46}, \code{all1\_certificates\_end\_at\_50}) show that separated rate certificates cease at $k=46$ and $k=50$.
+  \item \textbf{Exact vs Wilson and assumption-flipping coverage checks (\code{CoverageCounts.lean}):} On 1,572 minor-planet predictions (1,145, 1,445, and 1,530 inside $1\sigma,2\sigma,3\sigma$), both exact equal-tailed and Wilson tests reject at level $1/40$ (too many inside $1\sigma$, too few inside $2\sigma,3\sigma$). On a 12-object cohort (5, 10, 11 inside), the Wilson test rejects all three at level $1/20$ while the exact equal-tailed test finds all three \code{consistent}, demonstrating that small-$N$ verdicts depend on the test choice. On 69 stellar dips (29 and 43 inside $1\sigma$ and $2\sigma$), both tests return \texttt{too few inside} against the initial registered expectation ($62.6\%$, $88.6\%$) yet return \code{consistent} against the control-star expectation ($37.9\%$, $58.9\%$): Lean certifies the arithmetic unconditionally, exposing that the astrophysical conclusion turns solely on the assumed background rate.
+\end{enumerate}
+
+\section{Limitations, Reproducibility Manifest, and Forward Schedule}
+\label{sec:limits}
+
+\paragraph{Consolidated limitations.}
+Every claim in this study is bounded by the following limits:
+(i) \emph{Group vs single-star inference:} The unopened-star confirmation (33/98 vs 2.59) is a population result in which $\sim 3$ hits are expected artefacts; blends and crowding were not audited per star outside the targeted centroid checks on \code{5060890982857559424} and \code{1928636857906030080}.
+(ii) \emph{Sample selection:} Results apply to bright, compact, well-measured near-edge-on Gaia orbits with multiple covered conjunctions, not uniformly to all Gaia binaries.
+(iii) \emph{FFI recipe scope:} Following Check~1 failure (22/25), \code{tess\_images.py} is validated only for bright isolated stars ($8.5\le G\le 12.5$, $\ge 90\%$ flux within $63''$, 200--600~s cadences; not 1800~s Sectors 1--26).
+(iv) \emph{Single-event October~2026 scope:} TIC~423782255 is one prospective eclipse of one star outside the 2027--2029 frozen grading window, and its post-grade $7.55\%$ depth used a trapezoid model without limb-darkening or stellar-radius inversion.
+(v) \emph{Ledger caveats:} 7 of 36 conjunctions have no prior observed eclipse (automatically \code{UNDECIDED}); Group~A strict-period tests have 1~dof; \code{1097717538333601408} uses a $1.65\times$-widened DR3 covariance; ZTF fetching remains untested; and UTC timestamps assume no leap second after 2026.
+(vi) \emph{Formalization boundary:} \code{ObservatoryCert} certifies only integer definitions and arithmetic; input timestamps, light curves, orbital covariances, and assumed nominal rates remain external assumptions.
+
+\begin{table}[htbp]
+\centering
+\caption{Cryptographic SHA-256 verification manifest for all frozen rules, data archives, dual-ISA result digests, and Lean~4 kernel audits.}
+\label{tab:artifacts}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}P{5.5cm} P{3.6cm} P{5.6cm}@{}}
+\toprule
+Artifact / Verification Step & Scope & SHA-256 / Canonical Digest \\
+\midrule
+\code{RULES\_UNOPENED\_STARS.json} & 100 edge + 100 tilted & \code{debe17cba36919acf2f09a2b}\ldots \\
+\code{new-tess.tar} & TESS QLP S60--105 & \code{ac08940503f07a165390087e}\ldots \\
+Unopened-star grade (dual-ISA) & \code{x86\_64} == \code{aarch64} & \code{6da25585ad9896b3cac60588}\ldots \\
+\code{ARCHIVAL\_RULES.json} & 2012--2022 audit rules & \code{7fe78e3cd6b7f8d91fd0a900}\ldots \\
+\code{archival-data.tar} & 2012--2022 multi-survey & \code{250301135e7ff8123216987b}\ldots \\
+Archival audit grade (dual-ISA) & \code{x86\_64} == \code{aarch64} & \code{0febf07c6ef23cfde5afcf14}\ldots \\
+\code{OBSERVATORY\_LEDGER\_2027\_2029.json} & 18 stars, 394 eclipses & \code{6d3546c3dc953fe65ea280f7}\ldots \\
+Ledger build / trial (dual-ISA) & \code{x86\_64} == \code{aarch64} & \code{4207c8d3b1881cce} / \code{6772cca49fe924b7} \\
+\code{IMAGE\_RULES.json} & Sector 108 FFI rules & \code{8408a1919212f0f629ee68ac}\ldots \\
+Oct~2026 FFI grade (dual-ISA) & \code{aarch64} == \code{x86\_64} & \code{a46c31e7d1211bedc16b67ec}\ldots \\
+\code{ObservatoryCert} Lean~4.37.0 & 168 thms, \code{--fresh} & \code{5fbc7806b2676d60} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility and forward schedule.}
+Table~\ref{tab:artifacts} records the immutable SHA-256 hashes and dual-ISA digests enabling independent bit-exact verification of every result. Nothing in the 2027--2029 ledger has yet been graded. The immediate public test arrives on \textbf{2027 January~29} (Gaia DR3~5060890982857559424 / TIC~423782255, refined mid-eclipse 22:07~UTC Earth-seen, 95\% 19:49--00:34~UTC; frozen ledger grading window 2027 January~28 12:49 to January~30 21:51~UTC), alongside 10 additional January~2027 events (Table~\ref{tab:jan2027}). Ongoing 2027--2029 ledger grading will be executed strictly under the frozen rules in \code{ledger-code.tar}, with scheduled population milestones on 2028 July~1 (2027 data) and 2030 July~1 (full 2027--2029 horizon).
+
+\clearpage
+{\small\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

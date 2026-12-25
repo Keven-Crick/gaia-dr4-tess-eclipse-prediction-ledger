@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this prediction ledger, validation benchmark, or Lean 4 audit library, please cite this preprint together with the foundational survey and prior-art sources credited in the paper."
+type: software
+title: "A Hash-Frozen 2027-2029 Gaia DR4 Eclipse Prediction Ledger: Pre-Registered Unopened-Star Confirmation, Multi-Survey Archival Audit, and Prospective October 2026 TESS Validation"
+version: 1.0.0
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25632100"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Gaia DR4"
+  - "TESS"
+  - "eclipsing binaries"
+  - "ephemeris prediction"
+  - "pre-registration"
+  - "ASAS-SN"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "eleanor: An Open-source Tool for Extracting Light Curves from the TESS Full-frame Images"
+    authors:
+      - family-names: "Feinstein"
+        given-names: "Adina D."
+    doi: "10.1088/1538-3873/ab291c"
+    year: 2019
+  - type: software
+    title: "gaia-orbit-transits (v0.147.0): Gaia binary orbits and Gaia DR4 epoch velocities tested against TESS eclipses and transits"
+    authors:
+      - name: "MV2 of Munim, Inc."
+    doi: "10.5281/zenodo.25277292"
+    year: 2026
+  - type: dataset
+    title: "Astrometric-Spectroscopic Audits of Gaia DR4 Black Hole Candidates, an Archive Classification Discrepancy, and an Inclination-Controlled TESS Census of Low-Flux-Ratio Eclipsing Binaries"
+    authors:
+      - family-names: "Kadlec"
+        given-names: "Robert"
+    doi: "10.5281/zenodo.25560605"
+    year: 2026

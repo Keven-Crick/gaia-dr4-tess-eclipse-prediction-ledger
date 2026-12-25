@@ -1,0 +1,370 @@
+{
+ "title": "Was Gaia DR3 5060890982857559424 eclipsed on 2 October 2026? Rules for reading one predicted eclipse from raw TESS images",
+ "author": "Keven Crick",
+ "written": "2026-12-25",
+ "state": "Written before any image of sector 106 or later at the position of the star or of a star of check 2 was requested. The program opens them only when it is started with the hash of this file.",
+ "scope": "The recipe is claimed only for bright stars that stand alone. Check 1, on dips of any star, failed: 22 of 25 found where 23 were needed. Afterwards we saw why: crowded fields and a faint star under a bright sky. The unchanged recipe was then tested again on 25 fresh dips of bright stars that stand alone (check 1b). A third check was ruled out beforehand.",
+ "star": {
+  "gaia_dr3": "5060890982857559424",
+  "tic": 423782255,
+  "G": 10.666,
+  "ra": 51.9547675510049,
+  "dec": -26.41603782888973,
+  "sector": 108,
+  "camera": 2,
+  "ccd": 4
+ },
+ "window": {
+  "conjunction": 1,
+  "cycle": 14,
+  "middle_bjd_tdb": 2461315.6721,
+  "half_width_d": 2.465,
+  "sigma_d": 0.5892,
+  "utc_at_the_earth": [
+   "2026-09-29T16:52",
+   "2026-10-02T04:02",
+   "2026-10-04T15:11"
+  ],
+  "accepted_depth_in_tess": [
+   0.0254,
+   0.159
+  ],
+  "note": "Middle plus and minus 3 sigma and half the longest possible eclipse, from the frozen ledger. The times posted with the task, 04:06 and 17:20 UTC, are BJD_TDB minus 69 s. At the Earth the eclipse is seen 4 to 5 minutes earlier, because the light travel time is then taken off."
+ },
+ "recipe": {
+  "images": "TESScut cutouts of 11 x 11 pixels. For sector 108 they come from the calibrated full-frame images of the mission (SPOC), one every 200 s. Their sky is not subtracted.",
+  "aperture": "The pixels whose centre lies within 2.0 pixels of the catalogue position.",
+  "sky": "The fainter half of the pixels at 4.0 pixels or more from the star. A plane is fitted to their changes in time and read at the star; their median level is added.",
+  "exposures": "Dropped: every quality bit except 2048 (predicted stray light), as for the QLP files; missing pixels; and exposures in which the sky, above its median, puts more light into the aperture than the star gives.",
+  "means": "Half hours of the time axis with at least 3 exposures, divided by the median of the sector. Same form as extract_tess.py.",
+  "time": "The column TIME is corrected to the solar system barycentre for one point of the CCD, not for the star. The program takes that correction (TIMECORR) off and adds the light travel time of the star. The error is at most 5 s, because the Sun stands for the barycentre.",
+  "exposure_number": "TESScut gives no exposure numbers. They are counted from the start time in the name of each image, which does not depend on the column TIME. The clock check of the program uses them.",
+  "smoothing": "None, apart from the running median of 2.5 days inside the unchanged dip search.",
+  "how_fixed": "On 85 light curves of sectors 60 to 104 of other stars, 25 of them with a known dip, that this laboratory had opened before. None of them is in check 1 or 1b."
+ },
+ "check_1": {
+  "rule": "25 listed dips. Passes if at least 23 are found again, within 0.1 days and with half to twice the depth of the QLP light curve, and at most 2 further dips of 1% or more appear. A further dip counts if the search finds no dip in the QLP light curve within 0.25 days, also when the QLP light curve has a gap there.",
+  "search": "stars_core.tess_survey, unchanged, one star and sector at a time.",
+  "list": "CHECK1_LIST.json",
+  "list_sha256": "108f5690cc291ea44f58f23d557559a7a2c9575e82e6b518c9d7d8323d183847",
+  "answer": "FAILS",
+  "found": 22,
+  "of": 25,
+  "further_dips": 0,
+  "result_digest": "bcd656e080383afadf5fcdd7e73afe31e58f05e4d1c41637c868e2a76ecb5fbf",
+  "seen_afterwards": "Two of the three missing dips belong to 2183594912696776192, a star in a crowded field: the dip is there at the right time, with 0.19 and 0.24 of the QLP depth. The third, of 1634945894691822208 (G 13.4) in sector 86, was dropped with its exposures because of a bright sky."
+ },
+ "check_1b": {
+  "rule": "The same limits on 25 fresh dips. Decided after check 1 had failed and before the list was made; recipe unchanged.",
+  "choice": "QLP light curves of sectors 27 to 105 that this laboratory had opened before. In sectors 1 to 26 an exposure lasts 1800 s, and the recipe, with at least 3 exposures per half hour, gives nothing there. Not used: every star and sector whose image had been opened before, that is check 1 and the 85 light curves that served to fix the recipe, and stars marked as looking like an artefact. A dip counts if stars_core.tess_survey finds it in one star and sector alone with a depth of 0.01 to 0.2 and signal to noise of at least 20, and if it is flat on both sides, as for check 1. One dip per star and sector, the one with the greatest signal to noise. Cut by the Gaia DR3 catalogue: G 8.5 to 12.5, and at least 90% of the G light within 63 arcseconds from the star itself. Order: nearest to G 10.67 first, then id and sector; at most three sectors per star; the first 25.",
+  "list": "CHECK1B_LIST.json",
+  "list_sha256": "723bf151018f978d1c277152e42dbd498668e8477405db5391412110f75cfaac",
+  "answer": "PASSES",
+  "found": 23,
+  "of": 25,
+  "further_dips": 2,
+  "median_depth_ratio": 0.979199,
+  "result_digest": "89cc4b9844b6857ca283c106b63c352671d019bf1588ffa233267ba3cfdbdba4",
+  "margin": "Passed exactly at both limits.",
+  "seen_afterwards": "Explanations only; they change no count. Not found: 2149342548502408320 in sector 41 has a deep dip in both light curves, but gaps move its middle in the QLP light curve, and the times differ by 0.102 days. 2268909730738369920 in sector 86: the dip of 1.3% is in a disturbed part of the QLP light curve; the images show none. Both further dips are eclipses of the known binary 1631826099167666304 that fall into gaps of the search or of the data in the QLP light curves."
+ },
+ "check_2": {
+  "must_be_a_hit": "5130599809602268544",
+  "trains": [
+   "2884529452226787840",
+   "5715872155474992256"
+  ],
+  "only_reported": [
+   "5606547645608187520"
+  ],
+  "windows": {
+   "5130599809602268544": "conjunction 1, cycle 46, 2 October 2026, about 17:30 UTC at the Earth, an eclipse of about 1.8%",
+   "5606547645608187520": "conjunction 0, cycle 30, 28 September 2026, about 01:13 UTC at the Earth"
+  },
+  "rule": "All three must pass. 5130599809602268544 must be a HIT by the ledger program, with 12 comparison stars of its own CCD. In each of the two known binaries, with periods of 6.22 and 6.34 days, at least 80% of the predicted eclipses that fall on data must be found within 0.05 days by the search of check 1.",
+  "predicted": "Times from the frozen file CANDIDATES_2027_2029.json. Only conjunctions at which an eclipse has been seen count: both of 2884529452226787840, only the first of 5715872155474992256, whose second shows no dip in eight covered passages of the QLP light curves. An eclipse falls on data if at least 90% of the half hours within 0.35 days of the predicted middle are there. With none on data a star fails.",
+  "only_reported_note": "5606547645608187520 decides nothing. Only 54% of the light within 63 arcseconds is its own. It is measured without comparison stars.",
+  "if_it_fails": "The program stops and does not request the star."
+ },
+ "comparison": {
+  "5060890982857559424": {
+   "camera": 2,
+   "ccd": 4,
+   "neighbours_fainter_by_mag": 3,
+   "stars": [
+    {
+     "id": "5061653837771108480",
+     "ra": 51.34966756994082,
+     "dec": -26.102725875068028,
+     "G": 10.613,
+     "bp_rp": 1.35,
+     "distance_deg": 0.6266
+    },
+    {
+     "id": "5085708059809090304",
+     "ra": 51.910613761697675,
+     "dec": -25.716632791548626,
+     "G": 11.119,
+     "bp_rp": 1.06,
+     "distance_deg": 0.7005
+    },
+    {
+     "id": "5060700831767072768",
+     "ra": 51.717538424813156,
+     "dec": -27.205005679178697,
+     "G": 10.751,
+     "bp_rp": 1.237,
+     "distance_deg": 0.8169
+    },
+    {
+     "id": "5061694450981826176",
+     "ra": 50.962348168113394,
+     "dec": -26.232588096564896,
+     "G": 10.845,
+     "bp_rp": 1.119,
+     "distance_deg": 0.9082
+    },
+    {
+     "id": "5061737263216542976",
+     "ra": 51.302659072535604,
+     "dec": -25.68921748989569,
+     "G": 10.433,
+     "bp_rp": 1.124,
+     "distance_deg": 0.9335
+    },
+    {
+     "id": "5085772449954704000",
+     "ra": 51.907235896851184,
+     "dec": -25.295324811936315,
+     "G": 10.77,
+     "bp_rp": 0.643,
+     "distance_deg": 1.1215
+    },
+    {
+     "id": "5060655687369210240",
+     "ra": 51.51364291361792,
+     "dec": -27.51944567777038,
+     "G": 10.196,
+     "bp_rp": 1.016,
+     "distance_deg": 1.1714
+    },
+    {
+     "id": "5061917170802854016",
+     "ra": 50.909090460755394,
+     "dec": -25.59700705124648,
+     "G": 10.955,
+     "bp_rp": 0.711,
+     "distance_deg": 1.2466
+    },
+    {
+     "id": "5085983556190165504",
+     "ra": 51.548433552703116,
+     "dec": -24.955983957087025,
+     "G": 10.572,
+     "bp_rp": 1.179,
+     "distance_deg": 1.5053
+    },
+    {
+     "id": "5061562097270112000",
+     "ra": 50.28488942741187,
+     "dec": -26.624646622770403,
+     "G": 10.442,
+     "bp_rp": 1.145,
+     "distance_deg": 1.5086
+    },
+    {
+     "id": "5061926173054275456",
+     "ra": 50.503195755225946,
+     "dec": -25.640899913507656,
+     "G": 11.051,
+     "bp_rp": 1.086,
+     "distance_deg": 1.5173
+    },
+    {
+     "id": "5085822340294689280",
+     "ra": 52.02869792189817,
+     "dec": -24.881357490672496,
+     "G": 10.969,
+     "bp_rp": 0.775,
+     "distance_deg": 1.5361
+    }
+   ]
+  },
+  "5130599809602268544": {
+   "camera": 1,
+   "ccd": 1,
+   "neighbours_fainter_by_mag": 3,
+   "stars": [
+    {
+     "id": "5130396747843664000",
+     "ra": 38.13244026178381,
+     "dec": -19.46670876029305,
+     "G": 10.205,
+     "bp_rp": 1.204,
+     "distance_deg": 0.3411
+    },
+    {
+     "id": "5130301983685345664",
+     "ra": 37.96744086324045,
+     "dec": -19.552099749834035,
+     "G": 10.505,
+     "bp_rp": 1.436,
+     "distance_deg": 0.4024
+    },
+    {
+     "id": "5130675817638551680",
+     "ra": 37.52887732576606,
+     "dec": -18.854289557943673,
+     "G": 10.01,
+     "bp_rp": 1.204,
+     "distance_deg": 0.5321
+    },
+    {
+     "id": "5130283498146105728",
+     "ra": 38.0861542332427,
+     "dec": -19.745287883968384,
+     "G": 10.364,
+     "bp_rp": 1.073,
+     "distance_deg": 0.6006
+    },
+    {
+     "id": "5130279924733333248",
+     "ra": 38.24317349812853,
+     "dec": -19.81462764423605,
+     "G": 10.612,
+     "bp_rp": 0.808,
+     "distance_deg": 0.7036
+    },
+    {
+     "id": "5130471239756522624",
+     "ra": 37.27946931937265,
+     "dec": -19.721315152140964,
+     "G": 10.149,
+     "bp_rp": 1.177,
+     "distance_deg": 0.8846
+    },
+    {
+     "id": "5130320159986879872",
+     "ra": 38.798455483660554,
+     "dec": -19.73343912866668,
+     "G": 9.96,
+     "bp_rp": 0.746,
+     "distance_deg": 0.9549
+    },
+    {
+     "id": "5130528070763920768",
+     "ra": 36.99428981499326,
+     "dec": -19.52111644779474,
+     "G": 10.761,
+     "bp_rp": 0.628,
+     "distance_deg": 1.0155
+    },
+    {
+     "id": "5130316002458558080",
+     "ra": 38.91425114870058,
+     "dec": -19.772374799922037,
+     "G": 9.872,
+     "bp_rp": 1.085,
+     "distance_deg": 1.0656
+    },
+    {
+     "id": "5131869436294502528",
+     "ra": 39.18387973825319,
+     "dec": -19.294474098148363,
+     "G": 10.035,
+     "bp_rp": 0.754,
+     "distance_deg": 1.1305
+    },
+    {
+     "id": "5130515941776145920",
+     "ra": 36.858477791667084,
+     "dec": -19.73734337291486,
+     "G": 10.1,
+     "bp_rp": 1.299,
+     "distance_deg": 1.2229
+    },
+    {
+     "id": "5130082356238321536",
+     "ra": 36.80145138126184,
+     "dec": -20.01702584696658,
+     "G": 10.175,
+     "bp_rp": 0.791,
+     "distance_deg": 1.4205
+    }
+   ]
+  },
+  "for_": "The star and 5130599809602268544.",
+  "rule": "Gaia DR3 stars within 4 degrees; G within 0.5 mag of the star; colour BP-RP 0.4 to 1.6; not marked as variable or as a double star; RUWE below 1.4; no star of the ledger; at least 0.1 degrees away; the same CCD at the star and 0.07 degrees north, south, east and west of it; no other star less than 3 mag fainter within 63 arcseconds. The nearest 12 of the nearest 40 on the CCD. No light curve was looked at for the choice.",
+  "use": "They enter the clock check and the check for disturbances of the ledger program, both unchanged. For the second purpose every comparison star counts.",
+  "dimming": "If the star has a dip: the mean of each comparison star over the search box of that dip, against its median over 2.5 days. If two or more are lower by at least a third of the depth of the dip, the answer is NO ANSWER. A star with less than 70% of the half hours is left out; with fewer than half of the stars left the answer is NO ANSWER."
+ },
+ "answers": {
+  "HOLDS": "HIT in the ledger window: a dip whose depth and length fit the earlier eclipses of this conjunction, and the comparison stars do not dim with it.",
+  "FAILS": "MISS: no dip in the window, although at least 95% of 200 planted eclipses are found.",
+  "NO_ANSWER": "Everything else, with the reason.",
+  "note": "Search, planted eclipses and reading are ledger_grade.py and archival_core.py, unchanged."
+ },
+ "second_reading": {
+  "when": "Only after HOLDS.",
+  "question": "Does the middle of the fitted trapezoid lie between 11:10 and 22:00 UTC on 2 October, in the time scale in which the range was posted (BJD_TDB minus 69.184 s)?",
+  "range_bjd_tdb": [
+   2461315.966078,
+   2461316.417467
+  ],
+  "answers": "YES, NO, or NOT DECIDED if an end of the range lies within two errors of the middle."
+ },
+ "measured_afterwards": {
+  "shape": "Trapezoid times a baseline of second order, fitted to the half-hour means within 1.6 days of the dip.",
+  "errors": "Scatter of repeated fits with the residuals moved along the time axis, and in quadrature half the spread between baselines of order 1, 2 and 3.",
+  "lost_light": "Mean image outside minus mean image inside the eclipse. The centroid of the difference within 2.5 pixels is compared with the centroid of the star. Up to 0.5 pixels (about 10 arcseconds) the light is lost at the star. The nearest star that could make a dip of 5% or more on its own would have to be brighter than G 13.9; none is within 145 arcseconds.",
+  "role": "Measurements. They change no answer."
+ },
+ "rehearsal": {
+  "what": "The whole grade in sector 108 on six other stars of the same CCD, which the comparison rule puts on places 13 to 18: once as they are, and with 20 planted eclipses each.",
+  "result": {
+   "greatest": 0.003723,
+   "median_error_of_the_middle_d": 0.000228,
+   "not_planted": {
+    "FAILS": 6,
+    "HOLDS": 0,
+    "NO ANSWER": 0
+   },
+   "planted": {
+    "FAILS": 0,
+    "HOLDS": 117,
+    "NO ANSWER": 3
+   },
+   "within_2_stated_errors": 0.940171
+  },
+  "result_digest": "abe40099f5c2574969a14aa8ec4c9e21219ab1097091b7463e66ddebfd0e2997"
+ },
+ "known_beforehand": "Seen in sector 108 before these rules: four pieces of empty sky and the six stand-in stars, and, only after they had been chosen by the catalogue, the 24 comparison stars, in dry runs of the whole program. In the dry runs stand-in stars with planted eclipses took the place of the star and of the stars of check 2. The program gave HOLDS with an eclipse planted, FAILS without one, and stopped when the eclipse of 5130599809602268544 was left out. The comparison stars of the star are flat to about 0.0001 around 2 October, 17 UTC.",
+ "repairs": "If a download or the reading of a file breaks, it may be repaired and repeated as long as no rule changes. Each repair is named with old and new hash.",
+ "words": {
+  "star": "The star is not called new. The words are \"no earlier report found\".",
+  "grades": "The result counts in no frozen grade; those begin in 2027."
+ },
+ "inputs": {
+  "ledger_sha256": "a6c9b6eda16a258633b3639bd87eb794cecddcdb83ff1a805122a001e708b526",
+  "earlier_file_sha256": "a1f4d87c857e8b94795a25f735f0988a33e15c65d3ca9e5a08a8c8e5921e4d3b"
+ },
+ "code": {
+  "image_job.py": "dca30023ab510e01278fd58d6e85a2e888fb3e7bc784844b5296c0c0e6312524",
+  "archival_core.py": "89004d5a4f02c1861d926536406f272be5d44d6cd260ca0d4002bd1b9d0b4cc4",
+  "backtest_dips.json": "4ebb395acc24cab0bf00c10c8218def44546023191847e75f768ae3fd85e5c48",
+  "clock.py": "0048c482aec2d5c1c2773db7ef0c42209b074500640a32fe6b4568379dc83be1",
+  "comparison.json": "3f32327f09d1d517f408aca2116820192e95341629c40d6c4b29a51286d26621",
+  "detmath.py": "7b43599ee6a7a7eb9df6c7b95617280eb1b8982e1f3816fd6367e3a9c64d7e24",
+  "ephem.py": "f75ffa43413e8c47085d448ff3a00df0a4ec8538a7f72da8dd48b3b316097896",
+  "extract_tess.py": "921b928b4b865764c578831b26e1f0d6f7f7bb2b82275ef1275f40fd81fd781c",
+  "fetch.py": "6fe3ceee0f30585ebd4eac5c0d228039d6146ebbeb79cc2b37a6ec7269a97072",
+  "ffi_light.py": "293703b57617862226f418aab539c51791ea73dfe2d6f771df0de110c79d1453",
+  "ffi_measure.py": "269a2f4a60105faf2a38d854f2d27d2df2b01543f0be2ea6f21db0c4f8d18b65",
+  "fits.py": "87f413f6719c543e385cb4a833930d5290519acf832adf00105976e3c5847683",
+  "ledger_core.py": "de8c3e01018276972eabe982b459be4f712d7f1c7512d3ad44de47577ae5bc57",
+  "ledger_fetch.py": "9cc202a22dc11babb1abc6668e420d0530b4c3076dcc136e2ee439d6fc944c71",
+  "ledger_grade.py": "eacf4f1af3e864a2f44cdf94e22f832132375ccfd06a8dbcea20a357f2a295fa",
+  "orbits.py": "a7a626bf2f050aa6eeeac74a415826a22d5d310a30cc1d28979cf083d7851495",
+  "stars_core.py": "fb356d699d213fc6fa6b282783b693157c5456a39c0ead9b228cb2d90ad9a223"
+ }
+}

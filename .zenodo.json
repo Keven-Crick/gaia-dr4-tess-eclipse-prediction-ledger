@@ -1,0 +1,25 @@
+{
+  "title": "A Hash-Frozen 2027-2029 Gaia DR4 Eclipse Prediction Ledger: Pre-Registered Unopened-Star Confirmation, Multi-Survey Archival Audit, and Prospective October 2026 TESS Validation",
+  "description": "Version 1.0.0. Research paper (13 pages) presenting a cryptographically hash-frozen prediction ledger for 394 long-period eclipses (26.5 to 552.7 days) across 18 binary systems for 2027-2029, paired with its frozen grading software, two pre-registered validation audits, an early prospective test in raw NASA TESS Sector 108 full-frame images, and a pure-Init Lean 4.37.0 formalization (ObservatoryCert, 168 theorems). In a pre-registered unopened-star test using TESS QLP Sectors 60-105, 33 of 98 previously unexamined near-edge-on Gaia DR4 binaries dip inside predicted conjunction windows versus 2.59 expected by chance (p_count = 0.0005, p_phase = 0.00012; 1/100 tilted controls; 23/88 after leaving 10 strongest stars out; dual-ISA digest 6da25585ad9896b3). A pre-registered 2012-2022 multi-survey archival audit (ASAS-SN, TESS S1-59, ZTF, Gaia DR4, Kepler) confirms the frozen ephemerides across all 56 edge-on stars (26/56, recovery share 0.87 [0.63, 1.10], p = 0.00005; 6/20 unreported subset NO ANSWER at 0.35 [0.08, 0.70]; KIC 10732098 refuted across 17 Kepler quarters; post-erratum removing the known compact triple TIC 315721826 / Gaia DR3 2290881958791909248 yields 25/55 and 0.89 [0.65, 1.11] with unchanged verdicts; dual-ISA digest 0febf07c6ef23cfd). Full-covariance combination with 63 archival dips sharpens 18 strict-period ephemerides (3 Group A with no earlier report found, 15 Group B comparison stars) by 1.04x to 11.24x (median 1.59x; 100/105 leave-one-out dips within 1 sigma, 105/105 within 2 sigma; ledger SHA-256 6d3546c3dc953fe6...). In a pre-registered early test on raw TESS Sector 108 full-frame images, Group A target Gaia DR3 5060890982857559424 (TIC 423782255, G = 10.67, P = 238.376 +/- 0.008 d) eclipses on 2026 October 2 at BJD_TDB 2461316.2325 +/- 0.0006 (17:28 UTC Earth-seen), 14 minutes after a pre-registered sharper ASAS-SN+Gaia fit and 13.4 hours (0.95 sigma) after the frozen ledger, with post-grade CCD-edge-corrected depth 7.55 +/- 0.02% (vs 6.86% graded due to 44 off-CCD zero pixels) and 0/12 comparison stars varying above 0.014% (dual-ISA digest a46c31e7d1211bed); the updated forecast predicts the next deep eclipse on 2027 January 29 at 22:07 UTC (95%: 19:49-00:34 UTC). ObservatoryCert verifies 168 dependency-free Lean 4.37.0 theorems (temporal-cutoff invariance, leave-k-out extremes, exact binomial/Wilson coverage, 15 negative controls; leanchecker --fresh audit 5fbc7806b2676d60). Scope: no photometry or phase-folding method is claimed as novel (eleanor, doi:10.1088/1538-3873/ab291c), no star is claimed as a new discovery, Check 1 failed on general/crowded fields (22/25) restricting the FFI recipe to bright isolated stars (Check 1b 23/25), and the October 2026 event is a single eclipse outside the 2027-2029 frozen grading window.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "Gaia DR4",
+    "TESS",
+    "eclipsing binaries",
+    "ephemeris prediction",
+    "pre-registration",
+    "ASAS-SN",
+    "Lean 4",
+    "formal verification"
+  ]
+}
