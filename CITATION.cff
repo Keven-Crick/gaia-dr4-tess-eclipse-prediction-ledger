@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this prediction ledger, validation benchmark, or Lean 4 audit library, please cite this preprint together with the foundational survey and prior-art sources credited in the paper."
 type: software
 title: "A Hash-Frozen 2027-2029 Gaia DR4 Eclipse Prediction Ledger: Pre-Registered Unopened-Star Confirmation, Multi-Survey Archival Audit, and Prospective October 2026 TESS Validation"
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-25"
-doi: "10.5281/zenodo.25632100"
+doi: "10.5281/zenodo.25632274"
 license: Apache-2.0
 authors:
   - family-names: "Crick"

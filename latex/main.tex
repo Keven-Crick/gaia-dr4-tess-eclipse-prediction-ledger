@@ -52,7 +52,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\textit{A Hash-Frozen 2027--2029 Gaia DR4 Eclipse Prediction Ledger}}
-\fancyhead[R]{\footnotesize Version 1.0.0 --- December 2026}
+\fancyhead[R]{\footnotesize Version 1.0.1 --- December 2026}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -80,7 +80,7 @@
 \href{mailto:kevencrick@icloud.com}{kevencrick@icloud.com} \quad\textperiodcentered\quad
 ORCID \href{https://orcid.org/0009-0005-1705-5205}{0009-0005-1705-5205}\par}
 \vspace{3pt}
-{\small Version 1.0.0 \quad\textperiodcentered\quad December 25, 2026 \quad\textperiodcentered\quad DOI \doi{10.5281/zenodo.25632100} \quad\textperiodcentered\quad Concept DOI \doi{10.5281/zenodo.25632099}\par}
+{\small Version 1.0.1 \quad\textperiodcentered\quad December 25, 2026 \quad\textperiodcentered\quad DOI \doi{10.5281/zenodo.25632274} \quad\textperiodcentered\quad Concept DOI \doi{10.5281/zenodo.25632099}\par}
 \end{center}
 \vspace{4pt}
 
@@ -299,8 +299,9 @@ Gaia DR3 ID & TIC & Grp & $G$ & Dec & Period (d) & Ecl. & $p_{\chi^2}$ & $N_{27\
 \begin{axis}[
   width=0.60\textwidth,
   height=5.2cm,
-  xmin=-22, xmax=42,
+  xmin=-22, xmax=50,
   ymin=0.35, ymax=6.65,
+  ytick pos=left,
   xlabel={Offset from new ledger prediction (days)},
   ytick={1,2,3,4,5,6},
   yticklabels={
@@ -325,8 +326,8 @@ Gaia DR3 ID & TIC & Grp & $G$ & Dec & Period (d) & Ecl. & $p_{\chi^2}$ & $N_{27\
 
 % Zero reference line and star separators
 \draw[gray!60,thin] (axis cs:0,0.4) -- (axis cs:0,6.6);
-\draw[gray!45,thin] (axis cs:-22,2.5) -- (axis cs:42,2.5);
-\draw[gray!45,thin] (axis cs:-22,4.5) -- (axis cs:42,4.5);
+\draw[gray!45,thin] (axis cs:-22,2.5) -- (axis cs:50,2.5);
+\draw[gray!45,thin] (axis cs:-22,4.5) -- (axis cs:50,4.5);
 
 % Row 6: 506089... conj 0 (2027-01-29, seen)
 \fill[gray!35] (axis cs:-1.945,5.75) rectangle (axis cs:1.647,6.25);
@@ -346,7 +347,7 @@ Gaia DR3 ID & TIC & Grp & $G$ & Dec & Period (d) & Ecl. & $p_{\chi^2}$ & $N_{27\
 % Row 3: 192863... conj 0 (2028-04-19, seen)
 \fill[gray!35] (axis cs:-1.480,2.75) rectangle (axis cs:2.020,3.25);
 \fill[blue!65!black] (axis cs:-0.679,2.88) rectangle (axis cs:0.679,3.12);
-\node[anchor=west,font=\scriptsize] at (axis cs:25.2,3.0) {$\pm 1.8 \to \pm 0.7\text{ d}$};
+\node[anchor=west,font=\scriptsize] at (axis cs:25.2,3.0) {$\pm 1.7 \to \pm 0.7\text{ d}$};
 
 % Row 2: 111417... conj 1 (2027-04-14, unseen)
 \fill[gray!35] (axis cs:-9.252,1.75) rectangle (axis cs:8.004,2.25);

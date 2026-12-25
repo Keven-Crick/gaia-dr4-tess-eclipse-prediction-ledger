@@ -1,8 +1,8 @@
 # A Hash-Frozen 2027--2029 Gaia DR4 Eclipse Prediction Ledger
 
-- **Version:** `1.0.0` (December 25, 2026)
+- **Version:** `1.0.1` (December 25, 2026)
 - **Author:** Keven Crick ([kevencrick@icloud.com](mailto:kevencrick@icloud.com) · ORCID [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))
-- **DOI:** [`10.5281/zenodo.25632100`](https://doi.org/10.5281/zenodo.25632100) (Concept DOI [`10.5281/zenodo.25632099`](https://doi.org/10.5281/zenodo.25632099))
+- **DOI:** [`10.5281/zenodo.25632274`](https://doi.org/10.5281/zenodo.25632274) (Concept DOI [`10.5281/zenodo.25632099`](https://doi.org/10.5281/zenodo.25632099))
 - **License:** `Apache-2.0`
 - **Contribution Category:** `Benchmark` (hash-frozen 2027--2029 eclipse ledger, pre-registered unopened-star and archival audits, prospective October 2026 raw-FFI validation) and `Formalization` (`ObservatoryCert`, 168 pure-`Init` Lean 4.37.0 theorems).
 - **Compounding Leverage:** Provides a bit-exact, dual-architecture reproducible 2027--2029 public prediction benchmark, a dead-pixel-safe TESS full-frame image quick-look recipe validated for bright isolated stars, and a zero-dependency Lean 4 audit kernel reusable for any dated forecast evaluation.
